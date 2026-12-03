@@ -191,12 +191,12 @@ def check_dist(site: dict, langs: dict[str, dict]) -> None:
             record(f"B-04[{rel}]", p.title.strip() == expect_title, f"{rel}: page title is translated")
             record(f"B-05[{rel}]", p.meta_desc == langs[code]["meta"]["description"], f"{rel}: meta description is translated")
             record(f"B-06[{rel}]", p.h1 == 1, f"{rel}: exactly one <h1> (found {p.h1})")
-            for s in ("home", "about", "experience", "projects", "courses", "music", "sport", "anime", "plans", "contact"):
+            for s in ("home", "about", "experience", "projects", "courses", "music", "sport", "anime", "contact"):
                 if s not in p.ids:
                     record(f"B-07[{rel}]", False, f"{rel}: section #{s} missing")
                     break
             else:
-                record(f"B-07[{rel}]", True, f"{rel}: all 10 sections present")
+                record(f"B-07[{rel}]", True, f"{rel}: all 9 sections present")
             lang_links = [h for h in p.links if re.fullmatch(r"/(kk|ru|en)/", h)]
             record(f"B-08[{rel}]", {"/kk/", "/ru/", "/en/"} <= set(lang_links), f"{rel}: links to all three languages")
             labelled = all(i.get("id") in p.labels_for for i in p.inputs)

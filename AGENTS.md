@@ -16,7 +16,7 @@ Out of scope: authentication, databases, server-side mail, analytics, paid servi
   `kk.json`, `ru.json`, `en.json` must keep an identical structure (checked by C-01).
 - **Markup** is generated in `tools/build.py`; escape every value with `e()`.
 - **Styles** in `assets/css/main.css`, grouped by the numbered sections in its header. Use the tokens in `:root`;
-  do not add new colours outside the palette (ink / bone / vermilion accent / ice for the music slide).
+  do not add new colours outside the palette (ink / bone / vermilion accent / ice for the music slide; page tones ink, ice, court, blood).
 - **JS** in `assets/js/main.js`: vanilla, no dependencies, every feature must degrade without JS.
 - No inline `<script>` or `style=""` attributes (the CSP in `.htaccess` forbids them).
 - Accessibility: one `<h1>` per page, labelled controls, visible focus, `alt` on every image,
@@ -29,7 +29,7 @@ Out of scope: authentication, databases, server-side mail, analytics, paid servi
 - Third-party media only as official embeds (YouTube privacy-enhanced mode, Spotify); never re-host it. Credit every source.
 
 ## Acceptance criteria (summary)
-- All 10 sections exist in all three languages; language switch works from every section and keeps the section.
+- All 9 sections exist in all three languages; language switch works from every section and keeps the section.
 - `tools/check.py` passes; no horizontal scroll at 320 px; Lighthouse accessibility ≥ 90.
 - The deployed site opens over HTTPS, with no broken links or missing assets.
 Full requirements, user stories and acceptance criteria: `docs/`.

@@ -23,7 +23,7 @@ DIST = ROOT / "dist"
 STATIC = ["assets", ".htaccess", "robots.txt"]
 
 SECTIONS = ["home", "about", "experience", "projects", "courses",
-            "music", "sport", "anime", "plans", "contact"]
+            "music", "sport", "anime", "contact"]
 
 FONTS = ("https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:ital,wght@0,500;0,700;0,800;1,800"
          "&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap")
@@ -119,6 +119,7 @@ def topbar(site: dict, langs: dict, code: str, t: dict) -> str:
         for i, s in enumerate(SECTIONS, 1)
     )
     return f"""<a class="skip" href="#main">{e(t['ui']['skip'])}</a>
+<div class="bar-shade" aria-hidden="true"></div>
 <header class="bar">
   <a class="bar__brand" href="#home" aria-label="{e(t['hero']['first'])} {e(t['hero']['last'])} — {e(t['nav']['home'])}">
     <span class="bar__mono" aria-hidden="true">I.G.</span>
@@ -144,18 +145,60 @@ def sec_head(i: int, label: str) -> str:
 
 # ---------------------------------------------------------------- sections
 
+def idx(section: str) -> int:
+    return SECTIONS.index(section) + 1
+
+
+def ornament(cls: str = "", tiles: int = 24) -> str:
+    """Own drawing of the Kazakh 'qoshqar muiz' (ram's horn) motif, repeated as a line.
+    Each tile is 80x40: a stem with two horns curling outwards. Stroke is drawn in by CSS."""
+    paths = []
+    for i in range(tiles):
+        x = i * 80
+        paths.append(
+            f"M{x + 40},38 V24 C{x + 40},12 {x + 51},6 {x + 59},11 C{x + 67},16 {x + 64},28 {x + 56},27 "
+            f"C{x + 50},26 {x + 51},18 {x + 57},19 "
+            f"M{x + 40},24 C{x + 40},12 {x + 29},6 {x + 21},11 C{x + 13},16 {x + 16},28 {x + 24},27 "
+            f"C{x + 30},26 {x + 29},18 {x + 23},19"
+        )
+    d = " ".join(paths)
+    w = tiles * 80
+    return (f'<svg class="orn {cls}" viewBox="0 0 {w} 40" preserveAspectRatio="xMinYMid slice" aria-hidden="true" focusable="false">'
+            f'<path class="orn__base" d="M0,38 H{w}" pathLength="1"/>'
+            f'<path class="orn__horns" d="{d}" pathLength="1"/></svg>')
+
+
+def letters(word: str) -> str:
+    return "".join(f'<span class="ch">{e(ch)}</span>' for ch in word)
+
+
+def metric_list(items: list, cls: str) -> str:
+    if not items:
+        return ""
+    base = cls.split()[0]   # modifiers like "metrics--case" stay on the list only
+    lis = "".join(f'<li><span class="{base}__v">{e(m["value"])}</span><span class="{base}__l">{e(m["label"])}</span></li>'
+                  for m in items)
+    return f'<ul class="{cls}">{lis}</ul>'
+
+
 def s_home(site: dict, t: dict) -> str:
     h = t["hero"]
     p = site["portrait"]
-    return f"""<section class="slide hero" id="home" aria-labelledby="hero-title">
-  <picture class="hero__photo">
-    <source srcset="{e(p['webp'])}" type="image/webp">
-    <img src="{e(p['jpg'])}" alt="{e(h['photoAlt'])}" width="960" height="960" fetchpriority="high" decoding="async">
-  </picture>
+    return f"""<section class="slide hero" id="home" aria-labelledby="hero-title" data-tone="ink">
+  <div class="hero__photo" data-parallax>
+    <picture>
+      <source srcset="{e(p['webp'])}" type="image/webp">
+      <img src="{e(p['jpg'])}" alt="{e(h['photoAlt'])}" width="960" height="960" fetchpriority="high" decoding="async">
+    </picture>
+  </div>
   <div class="hero__shade" aria-hidden="true"></div>
   <div class="hero__inner">
     <p class="hero__greet mono" data-reveal>{e(h['greeting'])}</p>
-    <h1 class="hero__name" id="hero-title"><span class="hero__first" data-reveal>{e(h['first'])}</span> <span class="hero__last" data-reveal>{e(h['last'])}</span></h1>
+    <h1 class="hero__name" id="hero-title">
+      <span class="sr-only">{e(h['first'])} {e(h['last'])}</span>
+      <span class="hero__first" aria-hidden="true">{letters(h['first'])}</span>
+      <span class="hero__last" aria-hidden="true">{letters(h['last'])}<span class="ch hero__dot">.</span></span>
+    </h1>
     <p class="hero__role" data-reveal><span class="hero__role-main">{e(h['role'])}</span><span class="hero__focus mono">{e(h['focus'])}</span></p>
     <p class="hero__tag" data-reveal>{e(h['tagline'])}</p>
     <div class="hero__cta" data-reveal>
@@ -163,6 +206,7 @@ def s_home(site: dict, t: dict) -> str:
       <a class="btn btn--line" href="{e(site['cv'])}" download>{e(h['cvDownload'])}<span class="btn__arrow" aria-hidden="true">↓</span></a>
     </div>
   </div>
+  {ornament('orn--hero', 30)}
   <p class="hero__loc mono" aria-hidden="true">43.2389° N · 76.8897° E<br>{e(h['location'])}</p>
   <a class="hero__scroll mono" href="#about"><span>{e(h['scroll'])}</span><span class="hero__scroll-line" aria-hidden="true"></span></a>
 </section>"""
@@ -170,74 +214,92 @@ def s_home(site: dict, t: dict) -> str:
 
 def s_about(t: dict) -> str:
     a = t["about"]
+    h = t["hero"]
+    c = a["card"]
     extra = "".join(f"<li>{e(x)}</li>" for x in a["extra"])
-    return f"""<section class="slide about" id="about" aria-labelledby="about-title">
+    stats = "".join(
+        f'<li data-reveal><span class="stat__v">{e(s["value"])}</span><span class="stat__l">{e(s["label"])}</span></li>'
+        for s in a["stats"]
+    )
+    return f"""<section class="slide about" id="about" aria-labelledby="about-title" data-tone="ink">
+  {ornament('orn--top')}
   <div class="wrap">
-    {sec_head(2, t['nav']['about'])}
+    {sec_head(idx('about'), t['nav']['about'])}
     <h2 class="title" id="about-title" data-reveal>{e(a['title'])}</h2>
     <div class="about__grid">
-      <p class="about__lead" data-reveal>{e(a['lead'])}</p>
-      <div class="edu">
-        <div class="edu__block edu__block--main" data-reveal>
-          <p class="edu__label mono">{e(a['uniLabel'])}</p>
-          <p class="edu__name">{e(a['uni'])}</p>
-          <p class="edu__line">{e(a['major'])}</p>
-          <p class="edu__line edu__line--dim">{e(a['year'])} · {e(a['city'])}</p>
-        </div>
+      <div class="about__text">
+        <p class="about__lead" data-reveal>{e(a['lead'])}</p>
+        <h3 class="minihead mono" data-reveal>{e(a['extraTitle'])}</h3>
+        <ul class="ticks ticks--plain" data-reveal>{extra}</ul>
       </div>
-      <div class="about__lists">
-        <div data-reveal>
-          <h3 class="minihead mono">{e(a['extraTitle'])}</h3>
-          <ul class="ticks ticks--plain">{extra}</ul>
+      <article class="card" data-reveal aria-label="{e(c['title'])}">
+        <header class="card__head">
+          <span class="card__org">{e(a['uni'])}</span>
+          <span class="card__title mono">{e(c['title'])}</span>
+        </header>
+        <div class="card__body">
+          <div class="card__photo" aria-hidden="true"></div>
+          <dl class="card__fields">
+            <div class="card__f card__f--wide"><dt class="mono">{e(c['name'])}</dt><dd>{e(h['first'])} {e(h['last'])}</dd></div>
+            <div class="card__f card__f--wide"><dt class="mono">{e(c['programme'])}</dt><dd>{e(a['major'])}</dd></div>
+            <div class="card__f"><dt class="mono">{e(c['year'])}</dt><dd>{e(c['yearValue'])}</dd></div>
+            <div class="card__f"><dt class="mono">{e(c['grad'])}</dt><dd>2028</dd></div>
+            <div class="card__f"><dt class="mono">{e(c['city'])}</dt><dd>{e(a['city'])}</dd></div>
+          </dl>
         </div>
-      </div>
+        <footer class="card__foot">
+          {ornament('orn--card', 8)}
+          <span class="mono">{e(c['note'])}</span>
+        </footer>
+      </article>
     </div>
+    <ul class="stats">{stats}</ul>
   </div>
 </section>"""
 
 
 def s_experience(site: dict, t: dict) -> str:
     x = t["experience"]
-    items = []
-    for i, meta in enumerate(site["experience"], 1):
+    bars, panels = [], []
+    first = True
+    for meta in site["experience"]:
         it = x["items"][meta["id"]]
-        pid = f"xp-{meta['id']}"
-        roles_short = " / ".join(r["role"] for r in it["roles"])
-        first = it["roles"][-1]["period"].split("—")[0].strip()
-        last = it["roles"][0]["period"].split("—")[-1].strip()
-        roles = "".join(
-            f"""<div class="xp__role">
-              <p class="xp__role-head"><span class="xp__role-name">{e(r['role'])}</span><span class="xp__period mono">{e(r['period'])}</span></p>
-              <ul class="xp__bullets">{''.join(f'<li>{e(b)}</li>' for b in r['bullets'])}</ul>
-            </div>"""
-            for r in it["roles"]
-        )
         stack = "".join(f"<li>{e(s)}</li>" for s in meta["stack"])
-        is_open = i == 1
-        items.append(f"""<li class="xp__item" data-xp-item{' data-open' if is_open else ''}>
-        <h3 class="xp__h">
-          <button class="xp__btn" type="button" id="{pid}-btn" aria-expanded="{'true' if is_open else 'false'}" aria-controls="{pid}">
-            <span class="xp__idx mono" aria-hidden="true">{num(i)}</span>
-            <span class="xp__co">{e(it['company'])}</span>
-            <span class="xp__meta mono">{e(roles_short)} · {e(first)} — {e(last)} · {e(it['place'])}</span>
-            <span class="xp__sign" aria-hidden="true"></span>
-          </button>
-        </h3>
-        <div class="xp__panel" id="{pid}" role="region" aria-labelledby="{pid}-btn">
-          <div class="xp__panel-in">
-            {roles}
-            <ul class="tags" aria-label="{e(t['projects']['stackLabel'])}">{stack}</ul>
-          </div>
-        </div>
-      </li>""")
-    return f"""<section class="slide experience" id="experience" aria-labelledby="xp-title">
+        for r_i, (rm, rt) in enumerate(zip(meta["roles"], it["roles"])):
+            pid = f"role-{meta['id']}-{r_i}"
+            sel = "true" if first else "false"
+            bars.append(
+                f'<li class="tl__row r{rm["row"]} s{rm["start"]} e{rm["end"]}">'
+                f'<button class="tl__bar" type="button" aria-pressed="{sel}" aria-controls="{pid}" data-role="{pid}">'
+                f'<span class="tl__bar-role">{e(rt["role"])}</span><span class="tl__bar-co mono">{e(it["company"])}</span></button></li>'
+            )
+            bullets = "".join(f"<li>{e(b)}</li>" for b in rt["bullets"])
+            panels.append(f"""<article class="role" id="{pid}" data-role-panel{'' if first else ' data-hidden'}>
+        <header class="role__head">
+          <p class="role__co">{e(it['company'])}</p>
+          <h3 class="role__name">{e(rt['role'])}</h3>
+          <p class="role__meta mono">{e(rt['period'])} · {e(it['place'])}</p>
+        </header>
+        {metric_list(rt.get('metrics', []), 'metrics')}
+        <ul class="xp__bullets">{bullets}</ul>
+        <ul class="tags" aria-label="{e(t['projects']['stackLabel'])}">{stack}</ul>
+      </article>""")
+            first = False
+    months = "".join(f'<li>{e(m)}</li>' for m in x["months"])
+    return f"""<section class="slide experience" id="experience" aria-labelledby="xp-title" data-tone="ink">
   <div class="wrap">
-    {sec_head(3, t['nav']['experience'])}
+    {sec_head(idx('experience'), t['nav']['experience'])}
     <div class="split-head">
       <h2 class="title" id="xp-title" data-reveal>{e(x['title'])}</h2>
       <p class="lead" data-reveal>{e(x['lead'])}</p>
     </div>
-    <ol class="xp" data-xp>{''.join(items)}</ol>
+    <div class="tl" data-reveal>
+      <p class="tl__year mono" aria-hidden="true">2026</p>
+      <ol class="tl__months mono" aria-hidden="true">{months}</ol>
+      <ul class="tl__rows" aria-label="{e(x['hint'])}">{''.join(bars)}</ul>
+      <span class="tl__now" aria-hidden="true"></span>
+    </div>
+    <div class="roles" data-roles>{''.join(panels)}</div>
   </div>
 </section>"""
 
@@ -249,45 +311,57 @@ def s_projects(site: dict, t: dict) -> str:
         it = pj["items"][meta["id"]]
         did = f"pj-{meta['id']}"
         alts = it["imageAlts"]
+        top = it["metrics"][0]
         cards.append(f"""<li class="pj" data-reveal>
         <article class="pj__card">
           <figure class="pj__fig">
             <img src="{e(meta['images'][0])}" alt="{e(alts[0])}" loading="lazy" decoding="async" width="1280" height="860">
+            <figcaption class="pj__metric"><span>{e(top['value'])}</span> {e(top['label'])}</figcaption>
           </figure>
           <p class="pj__idx mono" aria-hidden="true">{num(i)}</p>
           <p class="pj__kicker mono">{e(it['kicker'])}</p>
           <h3 class="pj__name">{e(it['name'])}</h3>
           <p class="pj__sum">{e(it['summary'])}</p>
-          <button class="pj__open" type="button" aria-haspopup="dialog" aria-controls="{did}" data-dialog-open="{did}">
+          <button class="pj__open" type="button" aria-haspopup="dialog" aria-controls="{did}" data-dialog-open="{did}" data-cursor="open">
             {e(pj['open'])}<span class="sr-only">: {e(it['name'])}</span><span class="pj__plus" aria-hidden="true">+</span>
           </button>
         </article>
       </li>""")
-        gallery = "".join(
-            f'<figure><img src="{e(src)}" alt="{e(alt)}" loading="lazy" decoding="async"></figure>'
+        slides = "".join(
+            f'<li class="gal__slide"><figure><img src="{e(src)}" alt="{e(alt)}" loading="lazy" decoding="async"></figure></li>'
             for src, alt in zip(meta["images"], alts)
         )
         built = "".join(f"<li>{e(b)}</li>" for b in it["built"])
         stack = "".join(f"<li>{e(s)}</li>" for s in meta["stack"])
-        dialogs.append(f"""<dialog class="sheet" id="{did}" aria-labelledby="{did}-title">
-  <div class="sheet__in">
-    <header class="sheet__head">
-      <p class="mono sheet__kicker">{num(i)} · {e(it['kicker'])}</p>
-      <h3 class="sheet__title" id="{did}-title">{e(it['name'])}</h3>
-      <button class="sheet__close" type="button" data-dialog-close>{e(pj['close'])}<span aria-hidden="true"> ✕</span></button>
+        dialogs.append(f"""<dialog class="case" id="{did}" aria-labelledby="{did}-title">
+  <div class="case__in">
+    <header class="case__head">
+      <p class="mono case__kicker">{num(i)} · {e(it['kicker'])}</p>
+      <h3 class="case__title" id="{did}-title">{e(it['name'])}</h3>
+      <p class="case__sum">{e(it['summary'])}</p>
+      <button class="case__close" type="button" data-dialog-close>{e(pj['close'])}<span aria-hidden="true"> ✕</span></button>
     </header>
-    <div class="sheet__gallery">{gallery}</div>
-    <div class="sheet__body">
+    {metric_list(it['metrics'], 'metrics metrics--case')}
+    <div class="gal" data-gallery>
+      <ul class="gal__track" data-gallery-track>{slides}</ul>
+      <div class="gal__nav">
+        <button type="button" class="gal__btn" data-gallery-prev aria-label="{e(pj['prev'])}">←</button>
+        <p class="gal__count mono" aria-hidden="true"><span data-gallery-index>1</span> / {len(meta['images'])}</p>
+        <button type="button" class="gal__btn" data-gallery-next aria-label="{e(pj['next'])}">→</button>
+      </div>
+    </div>
+    <div class="case__body">
       <section><h4 class="minihead mono">{e(pj['whatLabel'])}</h4><p>{e(it['what'])}</p></section>
-      <section><h4 class="minihead mono">{e(pj['builtLabel'])}</h4><ul class="ticks ticks--plain">{built}</ul></section>
-      <section><h4 class="minihead mono">{e(pj['stackLabel'])}</h4><ul class="tags">{stack}</ul></section>
-      <p>{ext_link(meta['repo'], e(pj['repo']) + ' <span aria-hidden="true">↗</span>', t, 'link-arrow')}</p>
+      <section><h4 class="minihead mono">{e(pj['builtLabel'])}</h4><ul class="ticks">{built}</ul></section>
+      <section><h4 class="minihead mono">{e(pj['stackLabel'])}</h4><ul class="tags">{stack}</ul>
+        <p class="case__repo">{ext_link(meta['repo'], e(pj['repo']) + ' <span aria-hidden="true">↗</span>', t, 'link-arrow')}</p></section>
     </div>
   </div>
 </dialog>""")
-    return f"""<section class="slide projects" id="projects" aria-labelledby="pj-title">
+    return f"""<section class="slide projects" id="projects" aria-labelledby="pj-title" data-tone="ink">
+  {ornament('orn--top')}
   <div class="wrap">
-    {sec_head(4, t['nav']['projects'])}
+    {sec_head(idx('projects'), t['nav']['projects'])}
     <div class="split-head">
       <h2 class="title" id="pj-title" data-reveal>{e(pj['title'])}</h2>
       <p class="lead" data-reveal>{e(pj['lead'])}</p>
@@ -311,9 +385,9 @@ def s_courses(t: dict) -> str:
       </li>"""
         for x in c["items"]
     )
-    return f"""<section class="slide courses" id="courses" aria-labelledby="courses-title">
+    return f"""<section class="slide courses" id="courses" aria-labelledby="courses-title" data-tone="ink">
   <div class="wrap">
-    {sec_head(5, t['nav']['courses'])}
+    {sec_head(idx('courses'), t['nav']['courses'])}
     <div class="split-head">
       <h2 class="title" id="courses-title" data-reveal>{e(c['title'])}</h2>
       <p class="lead" data-reveal>{e(c['lead'])}</p>
@@ -325,10 +399,11 @@ def s_courses(t: dict) -> str:
 
 def s_music(site: dict, t: dict) -> str:
     m = t["music"]
-    return f"""<section class="slide music" id="music" aria-labelledby="music-title">
+    return f"""<section class="slide music" id="music" aria-labelledby="music-title" data-tone="ice">
   <div class="snow" aria-hidden="true"></div>
+  <div class="music__glow" aria-hidden="true"></div>
   <div class="wrap music__wrap">
-    {sec_head(6, t['nav']['music'])}
+    {sec_head(idx('music'), t['nav']['music'])}
     <h2 class="sr-only" id="music-title">{e(m['title'])}</h2>
     <p class="music__over mono" aria-hidden="true">{e(m['title'])}</p>
     <p class="music__track" aria-hidden="true" data-reveal>{e(m['track'])}</p>
@@ -340,7 +415,8 @@ def s_music(site: dict, t: dict) -> str:
       </div>
       <div class="music__player" data-reveal>
         <div class="disc" aria-hidden="true"><span></span></div>
-        <div class="embed embed--spotify" data-embed-src="{e(site['music']['spotifyEmbed'])}" data-embed-title="{e(m['player'])}" data-embed-allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+        <div class="embed embed--spotify" data-spotify="{e(site['spotifyUri'])}" data-embed-src="{e(site['music']['spotifyEmbed'])}" data-embed-title="{e(m['player'])}" data-embed-allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+          <div data-spotify-mount></div>
           {ext_link(site['music']['spotifyUrl'], e(m['openSpotify']) + ' <span aria-hidden="true">↗</span>', t, 'link-arrow')}
         </div>
         <p class="note">{e(m['note'])}</p>
@@ -356,18 +432,52 @@ def bgvideo(video: str, start: int, label: str, extra_cls: str = "") -> str:
             f'<img class="bgvid__poster" src="{e(poster)}" alt="" loading="lazy" decoding="async"></div>')
 
 
+def media_bar(t: dict, credit_html: str) -> str:
+    ui = t["ui"]
+    return f"""<div class="media-bar">
+    <p class="mono">{credit_html}</p>
+    <div class="media-bar__btns">
+      <button class="media-toggle mono" type="button" data-sound-toggle aria-pressed="false" data-on="{e(ui['soundOn'])}" data-off="{e(ui['soundOff'])}">{e(ui['soundOn'])}</button>
+      <button class="media-toggle mono" type="button" data-media-toggle data-play="{e(ui['playBg'])}" data-pause="{e(ui['pauseBg'])}">{e(ui['pauseBg'])}</button>
+    </div>
+  </div>"""
+
+
+def court_svg() -> str:
+    """Half-court lines (three-point arc, key, rim) drawn in by CSS when the section is reached."""
+    return ('<svg class="court" viewBox="0 0 500 470" aria-hidden="true" focusable="false">'
+            '<path pathLength="1" d="M30,0 V140 A220,220 0 0 0 470,140 V0"/>'
+            '<path pathLength="1" d="M170,0 V190 H330 V0"/>'
+            '<path pathLength="1" d="M190,190 A60,60 0 0 0 310,190"/>'
+            '<path pathLength="1" d="M220,40 H280"/>'
+            '<circle pathLength="1" cx="250" cy="55" r="12"/>'
+            '<path pathLength="1" d="M0,469 H500"/>'
+            '<path pathLength="1" d="M190,469 A60,60 0 0 1 310,469"/></svg>')
+
+
 def s_sport(site: dict, t: dict) -> str:
     s = t["sport"]
     v = site["sport"]
     pts = "".join(f"<li>{e(p)}</li>" for p in s["points"])
-    return f"""<section class="slide sport" id="sport" aria-labelledby="sport-title" data-media>
+    credit = f"{e(t['ui']['videoCredit'])}: {ext_link('https://www.youtube.com/watch?v=' + v['video'], e(v['credit']), t)}"
+    return f"""<section class="slide sport" id="sport" aria-labelledby="sport-title" data-media data-tone="court">
   {bgvideo(v['video'], v['start'], s['title'], 'bgvid--blur')}
   <div class="sport__veil" aria-hidden="true"></div>
+  {court_svg()}
   <div class="wrap sport__wrap">
     <div class="sport__text">
-      {sec_head(7, t['nav']['sport'])}
+      {sec_head(idx('sport'), t['nav']['sport'])}
       <h2 class="title" id="sport-title" data-reveal>{e(s['title'])}</h2>
-      <p class="sport__years" data-reveal><span class="sport__num">{e(s['years'])}</span><span class="sport__years-label mono">{e(s['yearsLabel'])}</span></p>
+      <div class="board" data-reveal>
+        <div class="board__cell">
+          <span class="led led--big">{e(s['years'])}</span>
+          <span class="board__label mono">{e(s['yearsLabel'])}</span>
+        </div>
+        <div class="board__cell board__cell--clock" aria-hidden="true">
+          <span class="led led--clock" data-shot-clock>24</span>
+          <span class="board__label mono">{e(s['shotClock'])}</span>
+        </div>
+      </div>
       <p class="lead" data-reveal>{e(s['lead'])}</p>
       <p data-reveal>{e(s['text'])}</p>
       <ul class="ticks ticks--plain" data-reveal>{pts}</ul>
@@ -377,10 +487,7 @@ def s_sport(site: dict, t: dict) -> str:
       <span class="sport__jersey" aria-hidden="true">30</span>
     </div>
   </div>
-  <div class="media-bar">
-    <p class="mono">{e(t['ui']['videoCredit'])}: {ext_link('https://www.youtube.com/watch?v=' + v['video'], e(v['credit']), t)}</p>
-    <button class="media-toggle mono" type="button" data-media-toggle data-play="{e(t['ui']['playBg'])}" data-pause="{e(t['ui']['pauseBg'])}">{e(t['ui']['pauseBg'])}</button>
-  </div>
+  {media_bar(t, credit)}
 </section>"""
 
 
@@ -390,67 +497,64 @@ def s_anime(site: dict, t: dict) -> str:
     buttons = []
     for i, meta in enumerate(site["anime"], 1):
         it = a["items"][meta["id"]]
-        buttons.append(f"""<li><button class="ani__btn" type="button" aria-pressed="{'true' if i == 1 else 'false'}"
+        buttons.append(f"""<li><button class="ani__btn" type="button" aria-pressed="{'true' if i == 1 else 'false'}" data-cursor="play"
             data-ani="{e(meta['id'])}" data-yt="{e(meta['video'])}" data-start="{meta['start']}" data-credit="{e(meta['credit'])}" data-jp="{e(it['jp'])}">
           <span class="ani__num mono" aria-hidden="true">{num(i)}</span>
           <span class="ani__name">{e(it['name'])}</span>
           <span class="ani__note">{e(it['note'])}</span>
         </button></li>""")
     first_jp = a["items"][first["id"]]["jp"]
-    return f"""<section class="slide anime" id="anime" aria-labelledby="anime-title" data-media>
+    credit = f"{e(a['now'])}: {ext_link('https://www.youtube.com/watch?v=' + first['video'], e(first['credit']), t, 'js-ani-credit')}"
+    return f"""<section class="slide anime" id="anime" aria-labelledby="anime-title" data-media data-tone="blood">
   {bgvideo(first['video'], first['start'], a['title'], 'bgvid--grit')}
-  <div class="grit" aria-hidden="true"><span class="grit__noise"></span><span class="grit__lines"></span><span class="grit__dots"></span></div>
+  <div class="grit" aria-hidden="true"><span class="grit__noise"></span><span class="grit__speed"></span><span class="grit__lines"></span><span class="grit__dots"></span></div>
+  <div class="ani__flash" aria-hidden="true"></div>
   <p class="ani__jp" aria-hidden="true" data-ani-jp lang="ja">{e(first_jp)}</p>
-  <p class="ani__scream" aria-hidden="true" lang="ja" data-ani-scream>{e(a['scream'])}</p>
+  <p class="ani__scream" aria-hidden="true" lang="ja">{e(a['scream'])}</p>
   <div class="wrap anime__wrap">
-    {sec_head(8, t['nav']['anime'])}
+    {sec_head(idx('anime'), t['nav']['anime'])}
     <h2 class="title ani__title" id="anime-title" data-text="{e(a['title'])}">{e(a['title'])}</h2>
     <p class="lead">{e(a['lead'])}</p>
     <ol class="ani__list">{''.join(buttons)}</ol>
   </div>
-  <div class="media-bar">
-    <p class="mono">{e(a['now'])}: {ext_link('https://www.youtube.com/watch?v=' + first['video'], e(first['credit']), t, 'js-ani-credit')}</p>
-    <button class="media-toggle mono" type="button" data-media-toggle data-play="{e(t['ui']['playBg'])}" data-pause="{e(t['ui']['pauseBg'])}">{e(t['ui']['pauseBg'])}</button>
-  </div>
-</section>"""
-
-
-def s_plans(t: dict) -> str:
-    p = t["plans"]
-    items = "".join(
-        f"""<li class="plan" data-reveal><p class="plan__when">{e(x['when'])}</p><p class="plan__what">{e(x['what'])}</p></li>"""
-        for x in p["items"]
-    )
-    return f"""<section class="slide plans" id="plans" aria-labelledby="plans-title">
-  <div class="wrap">
-    {sec_head(9, t['nav']['plans'])}
-    <div class="split-head">
-      <h2 class="title" id="plans-title" data-reveal>{e(p['title'])}</h2>
-      <p class="lead" data-reveal>{e(p['lead'])}</p>
-    </div>
-    <ol class="plan-list">{items}</ol>
-  </div>
+  {media_bar(t, credit)}
 </section>"""
 
 
 def s_contact(site: dict, t: dict) -> str:
     c = t["contact"]
     f = c["form"]
+    p = t["plans"]
     person = site["person"]
     privacy = "".join(f"<p>{e(x)}</p>" for x in c["privacy"])
-    return f"""<section class="slide contact" id="contact" aria-labelledby="contact-title">
+    plans = "".join(
+        f'<li class="plan" data-reveal><p class="plan__when">{e(x["when"])}</p><p class="plan__what">{e(x["what"])}</p></li>'
+        for x in p["items"]
+    )
+    phrase = "".join(f'<span>{e(w)}</span><span class="marquee__sep">✦</span>' for w in site["marquee"])
+    return f"""<section class="slide contact" id="contact" aria-labelledby="contact-title" data-tone="ink">
+  {ornament('orn--top')}
   <div class="wrap">
-    {sec_head(10, t['nav']['contact'])}
-    <h2 class="title" id="contact-title" data-reveal>{e(c['title'])}</h2>
-    <p class="lead" data-reveal>{e(c['lead'])}</p>
+    {sec_head(idx('contact'), t['nav']['contact'])}
+    <h2 class="sr-only" id="contact-title">{e(c['title'])}</h2>
+    <div class="split-head">
+      <h3 class="title title--sub" data-reveal>{e(p['title'])}</h3>
+      <p class="lead" data-reveal>{e(p['lead'])}</p>
+    </div>
+    <ol class="plan-list">{plans}</ol>
+  </div>
+  <div class="marquee" aria-hidden="true"><div class="marquee__track">{phrase * 3}</div><div class="marquee__track">{phrase * 3}</div></div>
+  <div class="wrap">
     <div class="contact__grid">
       <div class="contact__links" data-reveal>
+        <p class="lead">{e(c['lead'])}</p>
         <p class="minihead mono">{e(c['emailLabel'])}</p>
         <a class="contact__mail" href="mailto:{e(person['email'])}">{e(person['email'])}</a>
         <ul class="contact__social">
           <li>{ext_link(person['github'], 'GitHub <span aria-hidden="true">↗</span>', t)}</li>
           <li>{ext_link(person['linkedin'], 'LinkedIn <span aria-hidden="true">↗</span>', t)}</li>
         </ul>
+        <p class="clock mono"><span>{e(c['clock'])}</span> <time data-clock>--:--</time> <span class="clock__tz">UTC+5</span></p>
       </div>
       <form class="form" data-form novalidate data-to="{e(person['email'])}"
             data-err-required="{e(f['errRequired'])}" data-err-name="{e(f['errNameShort'])}"
@@ -481,17 +585,22 @@ def s_contact(site: dict, t: dict) -> str:
 
 def footer(site: dict, langs: dict, code: str, t: dict) -> str:
     ft = t["footer"]
+    h = t["hero"]
     credits = "".join(f"<li>{e(x)}</li>" for x in ft["credits"])
     return f"""<footer class="foot">
-  <div class="wrap foot__grid">
-    <p class="foot__big" aria-hidden="true">I.G. — 2026</p>
-    <div>
-      <p>{e(ft['rights'])}</p>
-      <details class="foot__credits"><summary class="mono">{e(ft['creditsTitle'])}</summary><ul>{credits}</ul></details>
-    </div>
-    <div class="foot__side">
-      {lang_switch(site, langs, code, t, 'foot')}
-      <a class="link-arrow mono" href="#home">{e(ft['top'])} <span aria-hidden="true">↑</span></a>
+  {ornament('orn--foot')}
+  <div class="wrap">
+    <p class="foot__big" aria-hidden="true">{e(h['first'])} {e(h['last'])}</p>
+    <div class="foot__grid">
+      <div>
+        <p>{e(ft['rights'])}</p>
+        <details class="foot__credits"><summary class="mono">{e(ft['creditsTitle'])}</summary><ul>{credits}</ul></details>
+      </div>
+      <p class="foot__keys mono" aria-hidden="true">{e(t['ui']['keys'])}</p>
+      <div class="foot__side">
+        {lang_switch(site, langs, code, t, 'foot')}
+        <a class="link-arrow mono" href="#home">{e(ft['top'])} <span aria-hidden="true">↑</span></a>
+      </div>
     </div>
   </div>
 </footer>"""
@@ -501,10 +610,10 @@ def page(site: dict, langs: dict, code: str) -> str:
     t = langs[code]
     body = "\n".join([
         s_home(site, t), s_about(t), s_experience(site, t), s_projects(site, t), s_courses(t),
-        s_music(site, t), s_sport(site, t), s_anime(site, t), s_plans(t), s_contact(site, t),
+        s_music(site, t), s_sport(site, t), s_anime(site, t), s_contact(site, t),
     ])
     return f"""{head(site, t, code, t['meta']['title'], t['meta']['description'], f'/{code}/')}
-<body data-lang="{code}">
+<body data-lang="{code}" data-tone="ink">
 {topbar(site, langs, code, t)}
 <noscript><p class="noscript">{e(t['ui']['noscript'])}</p></noscript>
 <main id="main">

@@ -87,24 +87,27 @@
     items.forEach(function (el) { if (heroItems.indexOf(el) === -1) io.observe(el); });
   }
 
-  /* ---------- 5. Experience accordion (one open at a time) ---------- */
-  function initExperience() {
-    var items = $$("[data-xp-item]");
-    function setItem(item, open) {
-      var btn = $(".xp__btn", item);
-      var panel = $(".xp__panel", item);
-      btn.setAttribute("aria-expanded", String(open));
-      if (open) { item.setAttribute("data-open", ""); panel.removeAttribute("inert"); }
-      else { item.removeAttribute("data-open"); panel.setAttribute("inert", ""); }
-    }
-    items.forEach(function (item) {
-      setItem(item, item.hasAttribute("data-open"));
-      $(".xp__btn", item).addEventListener("click", function () {
-        var willOpen = !item.hasAttribute("data-open");
-        items.forEach(function (other) { setItem(other, false); });
-        setItem(item, willOpen);
+  /* ---------- 5. Experience timeline: a bar selects its role panel ---------- */
+  function initTimeline() {
+    var bars = $$("[data-role]");
+    bars.forEach(function (bar) {
+      bar.addEventListener("click", function () {
+        var id = bar.getAttribute("data-role");
+        bars.forEach(function (b) { b.setAttribute("aria-pressed", String(b === bar)); });
+        $$("[data-role-panel]").forEach(function (p) {
+          if (p.id === id) p.removeAttribute("data-hidden"); else p.setAttribute("data-hidden", "");
+        });
       });
     });
+    // "today" marker: position inside the 12-month grid
+    var now = $(".tl__now");
+    if (now) {
+      var d = new Date();
+      if (d.getFullYear() === 2026) {
+        var start = new Date(2026, 0, 1), end = new Date(2027, 0, 1);
+        now.style.left = ((d - start) / (end - start) * 100).toFixed(2) + "%";
+      }
+    }
   }
 
   /* ---------- 6. Project dialogs ---------- */
@@ -122,11 +125,45 @@
     });
   }
 
+  /* ---------- 6b. Project case gallery: scroll-snap track + prev/next ---------- */
+  function initGalleries() {
+    $$("[data-gallery]").forEach(function (g) {
+      var track = $("[data-gallery-track]", g);
+      var slides = $$(".gal__slide", track);
+      var out = $("[data-gallery-index]", g);
+      if (!track || !slides.length) return;
+      function current() {
+        var x = track.scrollLeft, best = 0, bestD = Infinity;
+        slides.forEach(function (sl, i) {
+          var dd = Math.abs(sl.offsetLeft - track.offsetLeft - x);
+          if (dd < bestD) { bestD = dd; best = i; }
+        });
+        return best;
+      }
+      function go(i) {
+        i = (i + slides.length) % slides.length;
+        track.scrollTo({ left: slides[i].offsetLeft - track.offsetLeft, behavior: reduceMotion ? "auto" : "smooth" });
+      }
+      $("[data-gallery-prev]", g).addEventListener("click", function () { go(current() - 1); });
+      $("[data-gallery-next]", g).addEventListener("click", function () { go(current() + 1); });
+      var tick = null;
+      track.addEventListener("scroll", function () {
+        clearTimeout(tick);
+        tick = setTimeout(function () { if (out) out.textContent = String(current() + 1); }, 80);
+      });
+    });
+  }
+
   /* ---------- 7. Embeds: Spotify iframe is created only near its section ---------- */
   function initEmbeds() {
     var holders = $$("[data-embed-src]");
     if (!holders.length) return;
     function load(h) {
+      if (h.classList.contains("is-loaded")) return;
+      if (h.hasAttribute("data-spotify") && loadSpotifyApi(h)) return;
+      plainIframe(h);
+    }
+    function plainIframe(h) {
       if (h.classList.contains("is-loaded")) return;
       var f = doc.createElement("iframe");
       f.src = h.getAttribute("data-embed-src");
@@ -138,6 +175,35 @@
       h.appendChild(f);
       h.classList.add("is-loaded");
     }
+    /* Spotify iFrame API: lets the page know when the track plays, so the disc spins and the glow pulses.
+       If the API script is blocked or slow, the plain embed iframe is used instead. */
+    function loadSpotifyApi(h) {
+      var mount = $("[data-spotify-mount]", h);
+      if (!mount) return false;
+      var done = false;
+      var fallback = setTimeout(function () { if (!done) { done = true; plainIframe(h); } }, 6000);
+      window.onSpotifyIframeApiReady = function (api) {
+        if (done) return;
+        done = true;
+        clearTimeout(fallback);
+        $$(":scope > :not([data-spotify-mount])", h).forEach(function (n) { n.remove(); });
+        api.createController(mount, { uri: h.getAttribute("data-spotify"), width: "100%", height: 152 }, function (ctrl) {
+          var f = $("iframe", h);
+          if (f) { f.title = h.getAttribute("data-embed-title"); f.setAttribute("allow", h.getAttribute("data-embed-allow")); }
+          h.classList.add("is-loaded");
+          ctrl.addListener("playback_update", function (ev) {
+            var playing = ev && ev.data && !ev.data.isPaused;
+            doc.body.classList.toggle("is-playing", !!playing);
+          });
+        });
+      };
+      var sc = doc.createElement("script");
+      sc.src = "https://open.spotify.com/embed/iframe-api/v1";
+      sc.async = true;
+      sc.onerror = function () { if (!done) { done = true; clearTimeout(fallback); plainIframe(h); } };
+      doc.head.appendChild(sc);
+      return true;
+    }
     if (!("IntersectionObserver" in window)) { holders.forEach(load); return; }
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) { load(en.target); io.unobserve(en.target); } });
@@ -146,16 +212,16 @@
   }
 
   /* ---------- 8. Background videos (YouTube, muted, looped) ---------- */
-  function ytSrc(id, start) {
-    var p = "autoplay=1&mute=1&controls=0&loop=1&playlist=" + encodeURIComponent(id) +
+  function ytSrc(id, start, sound) {
+    var p = "autoplay=1&mute=" + (sound ? "0" : "1") + "&controls=0&loop=1&playlist=" + encodeURIComponent(id) +
             "&playsinline=1&rel=0&modestbranding=1&disablekb=1&iv_load_policy=3&enablejsapi=0" +
             "&origin=" + encodeURIComponent(location.origin) + "&start=" + (parseInt(start, 10) || 0);
     return "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?" + p;
   }
-  function startVideo(box) {
+  function startVideo(box, sound) {
     if (box.querySelector("iframe")) return;
     var f = doc.createElement("iframe");
-    f.src = ytSrc(box.getAttribute("data-yt"), box.getAttribute("data-start"));
+    f.src = ytSrc(box.getAttribute("data-yt"), box.getAttribute("data-start"), sound);
     f.title = box.getAttribute("data-title") || "";
     f.allow = "autoplay; encrypted-media; picture-in-picture";
     f.referrerPolicy = "strict-origin-when-cross-origin";   // YouTube refuses embeds without a referrer (error 153)
@@ -170,7 +236,7 @@
     box.classList.remove("is-live");
   }
 
-  var mediaState = new WeakMap();   // section -> { paused: bool, visible: bool }
+  var mediaState = new WeakMap();   // section -> { paused, visible, sound }
 
   function syncSection(section) {
     var st = mediaState.get(section);
@@ -178,8 +244,15 @@
     $$(".bgvid", section).forEach(function (box) {
       // on phones the blurred duplicate is skipped to save data
       var skip = narrow && box.classList.contains("bgvid--blur");
-      if (st.visible && !st.paused && !skip) startVideo(box); else stopVideo(box);
+      // sound goes only to the main clip, never to the blurred duplicate
+      var withSound = st.sound && !box.classList.contains("bgvid--blur");
+      if (st.visible && !st.paused && !skip) startVideo(box, withSound); else stopVideo(box);
     });
+    var snd = $("[data-sound-toggle]", section);
+    if (snd) {
+      snd.textContent = snd.getAttribute(st.sound ? "data-off" : "data-on");
+      snd.setAttribute("aria-pressed", String(st.sound));
+    }
     var t = $("[data-media-toggle]", section);
     if (t) {
       t.textContent = st.paused ? t.getAttribute("data-play") : t.getAttribute("data-pause");
@@ -190,7 +263,19 @@
   function initMedia() {
     var sections = $$("[data-media]");
     sections.forEach(function (s) {
-      mediaState.set(s, { paused: reduceMotion, visible: false });
+      mediaState.set(s, { paused: reduceMotion, visible: false, sound: false });
+      var snd = $("[data-sound-toggle]", s);
+      if (snd) snd.addEventListener("click", function () {
+        var st = mediaState.get(s);
+        // only one section plays sound at a time
+        $$("[data-media]").forEach(function (o) {
+          if (o !== s && mediaState.get(o).sound) { mediaState.get(o).sound = false; $$(".bgvid", o).forEach(stopVideo); syncSection(o); }
+        });
+        st.sound = !st.sound;
+        if (st.sound) st.paused = false;
+        $$(".bgvid", s).forEach(function (b) { if (!b.classList.contains("bgvid--blur")) stopVideo(b); });
+        syncSection(s);
+      });
       var t = $("[data-media-toggle]", s);
       if (t) t.addEventListener("click", function () {
         var st = mediaState.get(s);
@@ -202,7 +287,9 @@
     if (!("IntersectionObserver" in window)) return;
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        mediaState.get(en.target).visible = en.isIntersecting;
+        var st = mediaState.get(en.target);
+        st.visible = en.isIntersecting;
+        if (!en.isIntersecting && st.sound) st.sound = false;   // leaving the slide silences it
         syncSection(en.target);
       });
     }, { threshold: 0.2 });
@@ -242,10 +329,137 @@
           credit.firstChild.textContent = btn.getAttribute("data-credit");
           credit.href = "https://www.youtube.com/watch?v=" + encodeURIComponent(id);
         }
+        if (!reduceMotion) {
+          section.classList.remove("is-cut");
+          void section.offsetWidth;   // restart the CSS animation
+          section.classList.add("is-cut");
+        }
         stopVideo(box);
         syncSection(section);
       });
     });
+  }
+
+  /* ---------- 9b. Page tone: background colour follows the slide in view ---------- */
+  function initTones() {
+    var slides = $$("main > .slide[data-tone]");
+    var foot = $(".foot");
+    if (foot) { foot.setAttribute("data-tone", "ink"); slides.push(foot); }
+    if (!("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        doc.body.setAttribute("data-tone", en.target.getAttribute("data-tone"));
+        en.target.classList.add("is-seen");
+      });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    slides.forEach(function (s) { io.observe(s); });
+    // ornaments draw in when they scroll into view
+    var orns = $$(".orn");
+    var io2 = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-in"); io2.unobserve(en.target); } });
+    }, { threshold: 0.3 });
+    orns.forEach(function (o) { io2.observe(o); });
+  }
+
+  /* ---------- 9c. Keyboard: arrows / PageUp / PageDown / Home / End move between slides ---------- */
+  function initKeys() {
+    var slides = $$("main > .slide");
+    var menu = $("[data-menu]");
+    doc.addEventListener("keydown", function (ev) {
+      if (ev.defaultPrevented || ev.altKey || ev.ctrlKey || ev.metaKey) return;
+      var tg = ev.target;
+      if (tg && (tg.isContentEditable || /^(INPUT|TEXTAREA|SELECT|BUTTON|IFRAME)$/.test(tg.tagName))) return;
+      if ($("dialog[open]") || (menu && !menu.hidden)) return;
+      var k = ev.key, dir = 0;
+      if (k === "ArrowDown" || k === "PageDown") dir = 1;
+      else if (k === "ArrowUp" || k === "PageUp") dir = -1;
+      else if (k === "Home") dir = -99;
+      else if (k === "End") dir = 99;
+      else return;
+      var y = window.scrollY, vh = window.innerHeight;
+      var i = 0;
+      slides.forEach(function (s, n) { if (s.offsetTop <= y + 4) i = n; });
+      var cur = slides[i];
+      // a slide taller than the screen is scrolled through first
+      if (dir === 1 && cur.offsetTop + cur.offsetHeight > y + vh + 8) {
+        ev.preventDefault();
+        window.scrollTo({ top: Math.min(y + vh * 0.85, cur.offsetTop + cur.offsetHeight - vh), behavior: reduceMotion ? "auto" : "smooth" });
+        return;
+      }
+      if (dir === -1 && y > cur.offsetTop + 8) {
+        ev.preventDefault();
+        window.scrollTo({ top: Math.max(cur.offsetTop, y - vh * 0.85), behavior: reduceMotion ? "auto" : "smooth" });
+        return;
+      }
+      var next = Math.max(0, Math.min(slides.length - 1, i + dir));
+      ev.preventDefault();
+      window.scrollTo({ top: slides[next].offsetTop, behavior: reduceMotion ? "auto" : "smooth" });
+    });
+  }
+
+  /* ---------- 9d. Hero: letters in, pointer parallax, zoom/darken on scroll ---------- */
+  function initHero() {
+    var hero = $(".hero");
+    if (!hero) return;
+    setTimeout(function () { hero.classList.add("is-ready"); }, 80);
+    if (reduceMotion) return;
+    var ticking = false;
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        var p = Math.min(1, Math.max(0, window.scrollY / (hero.offsetHeight || 1)));
+        hero.style.setProperty("--hp", p.toFixed(3));
+        ticking = false;
+      });
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    if (window.matchMedia("(pointer: fine)").matches) {
+      hero.addEventListener("pointermove", function (ev) {
+        var r = hero.getBoundingClientRect();
+        var x = (ev.clientX - r.left) / r.width - 0.5;
+        var y = (ev.clientY - r.top) / r.height - 0.5;
+        hero.style.setProperty("--px", (x * -18).toFixed(1) + "px");
+        hero.style.setProperty("--py", (y * -12).toFixed(1) + "px");
+      });
+      hero.addEventListener("pointerleave", function () {
+        hero.style.setProperty("--px", "0px");
+        hero.style.setProperty("--py", "0px");
+      });
+    }
+  }
+
+  /* ---------- 9e. Basketball shot clock: 24 -> 0 while the slide is visible ---------- */
+  function initShotClock() {
+    var el = $("[data-shot-clock]");
+    var section = $("#sport");
+    if (!el || !section || reduceMotion || !("IntersectionObserver" in window)) return;
+    var n = 24, timer = null;
+    function tick() { n = n <= 0 ? 24 : n - 1; el.textContent = (n < 10 ? "0" : "") + n; }
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting && !timer) timer = setInterval(tick, 1000);
+        else if (!en.isIntersecting && timer) { clearInterval(timer); timer = null; }
+      });
+    }, { threshold: 0.3 }).observe(section);
+  }
+
+  /* ---------- 9f. Live Almaty clock in the finale ---------- */
+  function initClock() {
+    var el = $("[data-clock]");
+    if (!el) return;
+    var fmt;
+    try {
+      fmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Almaty", hour: "2-digit", minute: "2-digit", hour12: false });
+    } catch (e) { return; }
+    function upd() {
+      var d = new Date();
+      el.textContent = fmt.format(d);
+      el.setAttribute("datetime", d.toISOString());
+    }
+    upd();
+    setInterval(upd, 15000);
   }
 
   /* ---------- 10. Contact form: validate, then open the visitor's mail app ---------- */
@@ -297,11 +511,17 @@
     initMenu();
     initTracking();
     initReveal();
-    initExperience();
+    initTimeline();
     initDialogs();
+    initGalleries();
     initEmbeds();
     initMedia();
     initAnime();
+    initTones();
+    initKeys();
+    initHero();
+    initShotClock();
+    initClock();
     initForm();
   }
   if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", init); else init();

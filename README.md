@@ -9,20 +9,23 @@ Personal website for **Software Engineering — TSIS #01 (KBTU)**: a vibe-coded,
 
 ## What is on the site
 
-Ten full-screen "slides" on one page per language:
+Nine full-screen "slides" on one page per language. The page background slowly changes tone per slide
+(ink → icy blue for music → warm court brown for basketball → dark red for anime). ↑ ↓ / PageUp / PageDown / Home / End
+move between slides on desktop.
 
 | # | Section | Content |
 |---|---|---|
-| 01 | Intro | Name, role, colour portrait, CV (open / download) |
-| 02 | About | KBTU, major, year; extracurricular activities |
-| 03 | Experience | Clickable companies → roles, period, what was done, stack |
-| 04 | Projects | Auto-Recruiter, Backend for High-Load, RAG Support Bot → dialog with screenshots |
+| 01 | Intro | Name (letter-by-letter), role, colour portrait with parallax, CV (open / download), Kazakh ornament line |
+| 02 | About | Student ID card (KBTU, programme, year, city), extracurricular activities, four key numbers |
+| 03 | Experience | 2026 timeline: clicking a role bar opens its panel with metrics, what was done and stack |
+| 04 | Projects | Auto-Recruiter, Backend for High-Load, RAG Support Bot → full-screen case with metrics and screenshot gallery |
 | 05 | Courses | OOP, Software Engineering, ADS, Golang, Backend for Highloaded Environments |
-| 06 | Music | $uicideboy$ — Antarctica (Spotify embed) |
-| 07 | Basketball | 10 years, KBTU faculty team; Stephen Curry compilation as background |
-| 08 | Anime | Hunter × Hunter, Solo Leveling, Naruto — clicking switches the background clip |
-| 09 | Plans | Study and career plans |
-| 10 | Contact | Email, GitHub, LinkedIn, mailto form with validation, privacy statement |
+| 06 | Music | $uicideboy$ — Antarctica (Spotify iFrame API: the disc spins only while the track plays) |
+| 07 | Basketball | Scoreboard (10 years, live shot clock), court lines; Stephen Curry compilation as background |
+| 08 | Anime | Hunter × Hunter, Solo Leveling, Naruto — clicking cuts to another clip; optional sound |
+| 09 | Next / Contact | Plans, "let's talk" marquee in 3 languages, email, live Almaty clock, mailto form, privacy statement |
+
+The Kazakh "qoshqar muiz" (ram's horn) ornament is an original SVG drawn for this site, not a copied pattern.
 
 ## Project structure
 
@@ -33,7 +36,7 @@ content/            all text and data (the only place to edit content)
 assets/
   css/main.css      all styles (tokens, sections, responsive, motion)
   js/boot.js        marks "JS available" before first paint
-  js/main.js        menu, section tracking, accordion, dialogs, embeds, videos, form
+  js/main.js        menu, tracking, page tones, keyboard, hero, timeline, case dialogs + gallery, Spotify, videos + sound, shot clock, clock, form
   js/gate.js        root language selector and 404 language
   img/              portrait (anonymised bystander, EXIF removed), project screenshots, favicon
   cv/               public CV PDF (no phone number)

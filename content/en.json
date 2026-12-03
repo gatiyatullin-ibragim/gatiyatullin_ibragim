@@ -17,7 +17,10 @@
     "playBg": "Play background video",
     "pauseBg": "Pause background video",
     "videoCredit": "Video",
-    "noscript": "Background videos and interactive panels need JavaScript. All text on this page is available without it."
+    "noscript": "Background videos and interactive panels need JavaScript. All text on this page is available without it.",
+    "soundOn": "Turn sound on",
+    "soundOff": "Mute",
+    "keys": "↑ ↓ — slides"
   },
   "nav": {
     "home": "Intro",
@@ -28,7 +31,6 @@
     "music": "Music",
     "sport": "Basketball",
     "anime": "Anime",
-    "plans": "Plans",
     "contact": "Contact"
   },
   "hero": {
@@ -56,12 +58,40 @@
     "extra": [
       "KBTU University Development Team — a student team of 8 developers building tools for 1,000+ students",
       "KBTU faculty basketball team"
-    ]
+    ],
+    "stats": [
+      {
+        "value": "1,000+",
+        "label": "KBTU students use the bot I work on"
+      },
+      {
+        "value": "3,000",
+        "label": "requests per second in my load test"
+      },
+      {
+        "value": "246 µs",
+        "label": "p95 latency in that test"
+      },
+      {
+        "value": "10",
+        "label": "years of basketball"
+      }
+    ],
+    "card": {
+      "title": "Student profile",
+      "name": "Name",
+      "programme": "Programme",
+      "year": "Year",
+      "yearValue": "3rd",
+      "grad": "Graduation",
+      "city": "City",
+      "note": "Not an official document"
+    }
   },
   "experience": {
     "title": "Experience",
     "lead": "Two teams, three roles. Open a company to see what I actually did there.",
-    "hint": "Select a company",
+    "hint": "Select a role on the timeline",
     "items": {
       "kbtu-dev": {
         "company": "KBTU University Development Team",
@@ -75,6 +105,20 @@
               "Designed and implemented RBAC middleware with four roles (student, student-affairs member, student-affairs head, admin) that limits commands by role; roles are cached in Redis with a 3,600 s TTL.",
               "Built a ticket system on PostgreSQL: atomic assignment, a three-status lifecycle, conversation history, paginated queues and separate permissions for staff and heads.",
               "Implemented notifications for three staff categories and delivery of replies to students in the language they chose."
+            ],
+            "metrics": [
+              {
+                "value": "1,000+",
+                "label": "students use the bot"
+              },
+              {
+                "value": "4",
+                "label": "roles in RBAC"
+              },
+              {
+                "value": "3,600 s",
+                "label": "Redis TTL for roles"
+              }
             ]
           }
         ]
@@ -90,6 +134,20 @@
               "Designed and implemented a horizontally scalable notification system in Go (gRPC, Kafka, Cassandra, Redis) for a 3,000 RPS target and documented the architecture decisions.",
               "Load-tested it at 3,000 RPS: 30,000 of 30,000 requests succeeded with a p95 latency of 246 µs (local gRPC, without network and external storage).",
               "Chose Cassandra over PostgreSQL for the write-heavy workload; benchmarked Protobuf against JSON: 1.65× faster, 54% smaller payload, half the memory per operation."
+            ],
+            "metrics": [
+              {
+                "value": "3,000",
+                "label": "RPS: 30,000 of 30,000 OK"
+              },
+              {
+                "value": "246 µs",
+                "label": "p95 latency"
+              },
+              {
+                "value": "1.65×",
+                "label": "Protobuf faster than JSON"
+              }
             ]
           },
           {
@@ -98,11 +156,26 @@
             "bullets": [
               "Developed and maintained server-side Python code, diagnosed and fixed bugs and tested backend functionality.",
               "Reported on progress and followed customer requirements and coding standards."
-            ]
+            ],
+            "metrics": []
           }
         ]
       }
-    }
+    },
+    "months": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ]
   },
   "projects": {
     "title": "Projects",
@@ -127,6 +200,20 @@
         "imageAlts": [
           "GitHub page of the auto-recruiter repository: folders cmd, internal, migrations, web; languages Go and TypeScript",
           "Folder list of the internal package: ai, domain, repository, scraper, service, transport"
+        ],
+        "metrics": [
+          {
+            "value": "5",
+            "label": "job boards aggregated"
+          },
+          {
+            "value": "10–12 h → 1–2 h",
+            "label": "my weekly job search"
+          },
+          {
+            "value": "2",
+            "label": "matching stages: rules, then embeddings + LLM"
+          }
         ]
       },
       "highload": {
@@ -142,6 +229,20 @@
         "imageAlts": [
           "Bar chart of p99 latency per query for four schema versions; the tuned versions are much lower than the baseline",
           "Bar chart of maximum throughput on one PostgreSQL core: 156 TPS baseline versus about 4,000 TPS after tuning"
+        ],
+        "metrics": [
+          {
+            "value": "3,000",
+            "label": "RPS load test"
+          },
+          {
+            "value": "270 → 0.98 ms",
+            "label": "p99 of the preferences lookup"
+          },
+          {
+            "value": "156 → 4,263",
+            "label": "TPS on one PostgreSQL core"
+          }
         ]
       },
       "rag-bot": {
@@ -157,9 +258,25 @@
         "imageAlts": [
           "Evaluation results table on GitHub: accuracy 97.5 percent, typical questions 100 percent, out-of-scope escalation 100 percent",
           "Requirements board: reduce operator load by answering 70 percent of typical questions automatically"
+        ],
+        "metrics": [
+          {
+            "value": "97.5%",
+            "label": "accuracy on 40 questions"
+          },
+          {
+            "value": "100%",
+            "label": "out-of-scope questions escalated"
+          },
+          {
+            "value": "0%",
+            "label": "hallucinations in the measured run"
+          }
         ]
       }
-    }
+    },
+    "prev": "Previous screenshot",
+    "next": "Next screenshot"
   },
   "courses": {
     "title": "Courses",
@@ -217,7 +334,8 @@
     "points": [
       "KBTU faculty team",
       "Favourite player — Stephen Curry"
-    ]
+    ],
+    "shotClock": "Shot clock"
   },
   "anime": {
     "title": "Anime",
@@ -281,7 +399,8 @@
       "This site shows only what I chose to publish: my name, university, work, projects and interests. It does not show my phone number, address, grades or documents.",
       "There are no accounts, cookies or analytics of my own. The site remembers your language choice in your browser's local storage.",
       "Embedded YouTube (privacy-enhanced mode) and Spotify players load only when you reach their section and are subject to those services' own privacy policies."
-    ]
+    ],
+    "clock": "Almaty time"
   },
   "footer": {
     "rights": "Text and photos © Ibragim Gatiyatullin. Code under the MIT license.",

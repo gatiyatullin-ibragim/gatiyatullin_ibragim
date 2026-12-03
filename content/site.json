@@ -1,7 +1,11 @@
 {
   "_comment": "Language-neutral data shared by all three language versions. Text lives in kk.json / ru.json / en.json under the same ids.",
   "baseUrl": "",
-  "languages": ["kk", "ru", "en"],
+  "languages": [
+    "kk",
+    "ru",
+    "en"
+  ],
   "defaultLanguage": "en",
   "person": {
     "email": "gatiyatullinibragim@gmail.com",
@@ -16,31 +20,101 @@
   "experience": [
     {
       "id": "kbtu-dev",
-      "stack": ["Python", "Go", "PostgreSQL", "Redis", "Telegram Bot API", "Git"]
+      "stack": [
+        "Python",
+        "Go",
+        "PostgreSQL",
+        "Redis",
+        "Telegram Bot API",
+        "Git"
+      ],
+      "roles": [
+        {
+          "start": 9,
+          "end": 13,
+          "row": 1
+        }
+      ]
     },
     {
       "id": "startup",
-      "stack": ["Go", "gRPC", "Protobuf", "Kafka", "Cassandra", "Redis", "Python"]
+      "stack": [
+        "Go",
+        "gRPC",
+        "Protobuf",
+        "Kafka",
+        "Cassandra",
+        "Redis",
+        "Python"
+      ],
+      "roles": [
+        {
+          "start": 6,
+          "end": 12,
+          "row": 2
+        },
+        {
+          "start": 1,
+          "end": 7,
+          "row": 3
+        }
+      ]
     }
   ],
   "projects": [
     {
       "id": "auto-recruiter",
       "repo": "https://github.com/gatiyatullin-ibragim/auto-recruiter",
-      "stack": ["Go", "REST API", "PostgreSQL + pgvector", "Embeddings", "LLM", "React / Vite", "Docker"],
-      "images": ["/assets/img/projects/auto-recruiter-repo.webp", "/assets/img/projects/auto-recruiter-internal.webp"]
+      "stack": [
+        "Go",
+        "REST API",
+        "PostgreSQL + pgvector",
+        "Embeddings",
+        "LLM",
+        "React / Vite",
+        "Docker"
+      ],
+      "images": [
+        "/assets/img/projects/auto-recruiter-repo.webp",
+        "/assets/img/projects/auto-recruiter-internal.webp"
+      ]
     },
     {
       "id": "highload",
       "repo": "https://github.com/gatiyatullin-ibragim/backend_for_highload",
-      "stack": ["Go", "gRPC", "Protobuf", "PostgreSQL 16", "PgBouncer", "pgbench", "Nginx", "Docker", "Java / Spring"],
-      "images": ["/assets/img/projects/highload-p99.webp", "/assets/img/projects/highload-capacity.webp"]
+      "stack": [
+        "Go",
+        "gRPC",
+        "Protobuf",
+        "PostgreSQL 16",
+        "PgBouncer",
+        "pgbench",
+        "Nginx",
+        "Docker",
+        "Java / Spring"
+      ],
+      "images": [
+        "/assets/img/projects/highload-p99.webp",
+        "/assets/img/projects/highload-capacity.webp"
+      ]
     },
     {
       "id": "rag-bot",
       "repo": "https://github.com/gatiyatullin-ibragim/Ai_portfolio",
-      "stack": ["Python", "FastAPI", "aiogram", "BM25", "Chroma", "SQLAlchemy", "pytest", "Docker"],
-      "images": ["/assets/img/projects/rag-eval.webp", "/assets/img/projects/rag-goals.webp"]
+      "stack": [
+        "Python",
+        "FastAPI",
+        "aiogram",
+        "BM25",
+        "Chroma",
+        "SQLAlchemy",
+        "pytest",
+        "Docker"
+      ],
+      "images": [
+        "/assets/img/projects/rag-eval.webp",
+        "/assets/img/projects/rag-goals.webp"
+      ]
     }
   ],
   "music": {
@@ -53,8 +127,29 @@
     "credit": "MaxaMillion711 / YouTube"
   },
   "anime": [
-    { "id": "hxh", "video": "33JhQyEI9Sg", "start": 0, "credit": "VIZ Media / YouTube (official)" },
-    { "id": "solo", "video": "IrHTT2IEKpE", "start": 0, "credit": "Crunchyroll / YouTube (official)" },
-    { "id": "naruto", "video": "JAMyK-5WzDM", "start": 0, "credit": "SageNaruto Uzumaki / YouTube (fan upload)" }
-  ]
+    {
+      "id": "hxh",
+      "video": "33JhQyEI9Sg",
+      "start": 0,
+      "credit": "VIZ Media / YouTube (official)"
+    },
+    {
+      "id": "solo",
+      "video": "IrHTT2IEKpE",
+      "start": 0,
+      "credit": "Crunchyroll / YouTube (official)"
+    },
+    {
+      "id": "naruto",
+      "video": "JAMyK-5WzDM",
+      "start": 0,
+      "credit": "SageNaruto Uzumaki / YouTube (fan upload)"
+    }
+  ],
+  "marquee": [
+    "LET'S TALK",
+    "СӨЙЛЕСЕЙІК",
+    "ДАВАЙ ПООБЩАЕМСЯ"
+  ],
+  "spotifyUri": "spotify:track:5UGAXwbA17bUC0K9uquGY2"
 }

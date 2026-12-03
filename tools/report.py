@@ -213,15 +213,18 @@ def git_head() -> str:
         return "—"
 
 
-def build_doc(name: str, title: str, sub: str, parts: list[tuple[str, Path]], with_diagrams: bool) -> Path:
-    rows = [("Course", "Software Engineering — TSIS #01: Vibe-Coded Personal Website"),
+def cover_rows() -> list[tuple[str, str]]:
+    return [("Course", "Software Engineering — TSIS #01: Vibe-Coded Personal Website"),
             ("Student", "Gatiyatullin Ibragim · KBTU · Software Engineering, 3rd year"),
             ("Public URL", demo_value("Public URL (HTTPS)")),
             ("Repository", demo_value("Source repository")),
             ("Commit", demo_value("Final commit") if "to be filled" not in demo_value("Final commit") else git_head() + " (working version)"),
             ("Vibe-coding platform", "Claude Code (Claude desktop app) · model Claude Opus 5.5"),
             ("Date", date.today().isoformat())]
-    body = [cover(title, sub, rows, [p[0] for p in parts])]
+
+
+def build_doc(name: str, title: str, sub: str, parts: list[tuple[str, Path]], with_diagrams: bool) -> Path:
+    body = [cover(title, sub, cover_rows(), [p[0] for p in parts])]
     diagrams = iter(DIAGRAMS) if with_diagrams else None
     for heading, path in parts:
         md = path.read_text(encoding="utf-8")
@@ -249,24 +252,28 @@ def to_pdf(src: Path) -> Path:
     return pdf
 
 
+REPORT = ("01_Report", "Vibe-Coded Personal Website", "Engineering report", [
+    ("Requirements", DOCS / "01-requirements.md"),
+    ("Content inventory, privacy and ethics", DOCS / "02-content-privacy.md"),
+    ("Design and architecture", DOCS / "03-design.md"),
+    ("Testing, traceability and security review", DOCS / "04-testing.md"),
+    ("Deployment and launch", DOCS / "06-deploy.md"),
+    ("AI-use record", DOCS / "ai-log" / "README.md"),
+    ("Agentic code review", DOCS / "ai-log" / "05-agent-review.md"),
+    ("Reflection", DOCS / "05-reflection.md"),
+])
+EVIDENCE = ("03_AI_Evidence", "AI Evidence", "Exact prompts, full responses and review", [
+    ("AI-use record", DOCS / "ai-log" / "README.md"),
+    ("Initial prompt", DOCS / "ai-log" / "01-initial-prompt.md"),
+    ("First usable output", DOCS / "ai-log" / "02-first-output.md"),
+    ("All exchanges: prompts and responses", DOCS / "ai-log" / "03-transcript.md"),
+    ("Agentic code review", DOCS / "ai-log" / "05-agent-review.md"),
+])
+
+
 def main() -> None:
-    report = build_doc("01_Report", "Vibe-Coded Personal Website", "Engineering report", [
-        ("Requirements", DOCS / "01-requirements.md"),
-        ("Content inventory, privacy and ethics", DOCS / "02-content-privacy.md"),
-        ("Design and architecture", DOCS / "03-design.md"),
-        ("Testing, traceability and security review", DOCS / "04-testing.md"),
-        ("Deployment and launch", DOCS / "06-deploy.md"),
-        ("AI-use record", DOCS / "ai-log" / "README.md"),
-        ("Agentic code review", DOCS / "ai-log" / "05-agent-review.md"),
-        ("Reflection", DOCS / "05-reflection.md"),
-    ], with_diagrams=True)
-    evidence = build_doc("03_AI_Evidence", "AI Evidence", "Exact prompts, full responses and review", [
-        ("AI-use record", DOCS / "ai-log" / "README.md"),
-        ("Initial prompt", DOCS / "ai-log" / "01-initial-prompt.md"),
-        ("First usable output", DOCS / "ai-log" / "02-first-output.md"),
-        ("All exchanges: prompts and responses", DOCS / "ai-log" / "03-transcript.md"),
-        ("Agentic code review", DOCS / "ai-log" / "05-agent-review.md"),
-    ], with_diagrams=False)
+    report = build_doc(*REPORT, with_diagrams=True)
+    evidence = build_doc(*EVIDENCE, with_diagrams=False)
     if "--html-only" in sys.argv:
         print(f"HTML written: {report.name}, {evidence.name}")
         return

@@ -22,7 +22,7 @@ Out of scope: authentication, databases, server-side mail, analytics, paid servi
 - No inline `<script>` or `style=""` attributes (the CSP in `.htaccess` and the `<meta>` tag forbids them; no `unsafe-eval` either).
 - Accessibility: one `<h1>` per page, labelled controls, visible focus, `alt` on every image,
   `prefers-reduced-motion` respected, touch targets ≥ 44 px.
-- Python standard library only; keep compatibility with Python 3.9. One exception: `tools/portrait.py` (one-off local photo processing) needs Pillow; it is not part of the build or the checks.
+- Python standard library only; keep compatibility with Python 3.9. Exceptions: `tools/portrait.py` (one-off local photo processing) needs Pillow, and `tools/report_docx.py` (Word copies of the submission files) needs python-docx and Pillow; neither is part of the build or the checks.
 
 ## Content rules (privacy and truthfulness)
 - Only facts confirmed by the owner (CV, repositories, owner's messages). No invented achievements, numbers or quotes.

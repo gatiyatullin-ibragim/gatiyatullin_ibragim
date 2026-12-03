@@ -100,5 +100,6 @@ language or shows a three-language selector.
 | `docs/deliverables/04_Demo.txt` | Demo file for submission |
 
 Submission PDFs: `python3 tools/report.py` → `out/01_Report.pdf`, `out/03_AI_Evidence.pdf` (not committed).
+Editable Word copies: `python3 tools/report_docx.py` → `out/01_Report.docx`, `out/03_AI_Evidence.docx`, `out/04_Demo.docx` (needs python-docx).
 Diagrams: edit the Mermaid blocks in `docs/03-design.md`, then `MMDC=<path to mmdc> ./tools/diagrams.sh`
 (mermaid-cli is a local dev tool only, installed outside the repository).

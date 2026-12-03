@@ -41,7 +41,10 @@ def inline(text: str) -> str:
     # images: paths are relative to docs/ (launch screenshots)
     text = re.sub(r"!\[([^\]]*)\]\(([^)\s]+)\)",
                   lambda m: f'<img class="shot" src="{(DOCS / m.group(2)).resolve().as_uri()}" alt="{m.group(1)}">', text)
-    text = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", r'<a href="\2">\1</a>', text)
+    # no hyperlinks in the submission PDFs: a link becomes plain text ("text (url)" for web addresses)
+    text = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)",
+                  lambda m: m.group(1) if m.group(1) == m.group(2) or not m.group(2).startswith("http")
+                  else f"{m.group(1)} ({m.group(2)})", text)
     text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
     text = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", text)
     return re.sub(r"\x00(\d+)\x00", lambda m: codes[int(m.group(1))], text)
@@ -53,6 +56,27 @@ def table(lines: list[str]) -> str:
     head = "".join(f"<th>{inline(c)}</th>" for c in cells(lines[0]))
     body = "".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in cells(r)) + "</tr>" for r in lines[2:])
     return f"<table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>"
+
+
+def block_shot(block: list[str]) -> str:
+    """Render a code/drawing block to a PNG screenshot with headless Chromium; returns its file URI."""
+    import hashlib
+    text = "\n".join(block)
+    img_dir = OUT / "img"
+    img_dir.mkdir(parents=True, exist_ok=True)
+    png = img_dir / (hashlib.sha1(text.encode()).hexdigest()[:12] + ".png")
+    if not png.exists():
+        page = img_dir / (png.stem + ".html")
+        page.write_text('<!DOCTYPE html><meta charset="utf-8"><style>html,body{margin:0;background:#f6f4f0}'
+                        'pre{margin:0;padding:12px;font:13px/17px Menlo,monospace;color:#111}</style>'
+                        f"<pre>{html.escape(text)}</pre>", encoding="utf-8")
+        width = int(max(len(x) for x in block) * 7.9) + 30
+        height = len(block) * 17 + 26
+        subprocess.run([chrome(), "--headless", "--hide-scrollbars", "--force-device-scale-factor=2",
+                        f"--window-size={width},{height}", f"--screenshot={png}", page.as_uri()],
+                       check=True, capture_output=True)
+        page.unlink()
+    return png.resolve().as_uri()
 
 
 def md_to_html(md: str, diagram_iter=None) -> str:
@@ -79,9 +103,12 @@ def md_to_html(md: str, diagram_iter=None) -> str:
             i += 1
             if lang == "mermaid" and diagram_iter is not None:
                 name = next(diagram_iter)
-                svg = (DOCS / "diagrams" / f"{name}.svg").read_text(encoding="utf-8")
-                svg = re.sub(r"^<\?xml[^>]*>", "", svg)
-                out.append(f'<figure class="diagram">{svg}<figcaption>Source: docs/diagrams/{name}.mmd (Mermaid)</figcaption></figure>')
+                png = (DOCS / "diagrams" / f"{name}.png").resolve().as_uri()
+                out.append(f'<figure class="diagram"><img src="{png}" alt="{name} diagram">'
+                           f'<figcaption>Source: docs/diagrams/{name}.mmd (Mermaid)</figcaption></figure>')
+            elif lang != "text":
+                # code and text drawings (wireframes) go in as screenshots, not as text
+                out.append(f'<figure class="diagram"><img src="{block_shot(block)}" alt="block"></figure>')
             else:
                 out.append(f"<pre><code>{html.escape(chr(10).join(block))}</code></pre>")
             continue
@@ -151,7 +178,7 @@ code { font: 0.92em Menlo, monospace; background: #f3f0ea; padding: 0 2px; }
 pre code { background: none; padding: 0; }
 blockquote { margin: 6pt 0; padding: 4pt 8pt; border-left: 3px solid #e8462a; background: #fbf7f2; }
 figure.diagram { margin: 8pt 0 12pt; text-align: center; break-inside: avoid; }
-figure.diagram svg { max-width: 100%; max-height: 225mm; height: auto; }
+figure.diagram img { max-width: 100%; max-height: 225mm; height: auto; }
 figcaption { font-size: 8pt; color: #666; margin-top: 3pt; }
 a { color: #b3321b; text-decoration: none; }
 hr { border: 0; border-top: 1px solid #ccc; margin: 10pt 0; }
@@ -207,13 +234,17 @@ def build_doc(name: str, title: str, sub: str, parts: list[tuple[str, Path]], wi
     return out
 
 
-def to_pdf(src: Path) -> Path:
-    chrome = os.environ.get("CHROME") or (sorted(glob.glob(os.path.expanduser(
+def chrome() -> str:
+    path = os.environ.get("CHROME") or (sorted(glob.glob(os.path.expanduser(
         "~/Library/Caches/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-*/chrome-headless-shell"))) or [""])[-1]
-    if not chrome:
+    if not path:
         sys.exit("No Chromium found: set CHROME to a Chrome/Chromium binary.")
+    return path
+
+
+def to_pdf(src: Path) -> Path:
     pdf = src.with_suffix(".pdf")
-    subprocess.run([chrome, "--headless", "--no-pdf-header-footer", f"--print-to-pdf={pdf}", src.as_uri()],
+    subprocess.run([chrome(), "--headless", "--no-pdf-header-footer", f"--print-to-pdf={pdf}", src.as_uri()],
                    check=True, capture_output=True)
     return pdf
 

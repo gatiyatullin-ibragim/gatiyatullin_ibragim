@@ -102,10 +102,11 @@ flowchart LR
       B --> D["dist/<br/>/, /kk/, /ru/, /en/, 404.html, assets"]
       D --> K["tools/check.py<br/>83 automated checks"]
     end
-    D -- "upload (File Manager / FTP)" --> IF["InfinityFree htdocs<br/>Apache + .htaccess<br/>HTTPS"]
+    repo -- "git push" --> GA["GitHub Actions<br/>build + check<br/>(stops on a failure)"]
+    GA -- "deploy dist/" --> IF["GitHub Pages<br/>/gatiyatullin_ibragim/<br/>HTTPS + HSTS"]
     IF --> BR["Visitor's browser"]
     BR -. "only near the section" .-> YT["YouTube (nocookie)"]
-    BR -. "only near the section" .-> SP["Spotify embed / iFrame API"]
+    BR -. "only near the section" .-> SP["Spotify embed"]
     BR --> GF["Google Fonts"]
 ```
 
@@ -126,18 +127,18 @@ sequenceDiagram
     actor V as Visitor
     participant P as /ru/ page (main.js)
     participant LS as localStorage
-    participant S as InfinityFree (Apache)
+    participant S as GitHub Pages
     participant E as /en/ page
     V->>P: scrolls to #projects
     P->>P: IntersectionObserver marks "projects" current
     V->>P: clicks "ENG" in the top bar
     P->>LS: setItem("lang", "en")
-    P->>P: link href := "/en/#projects"
-    P->>S: GET /en/
+    P->>P: link href := "/gatiyatullin_ibragim/en/#projects"
+    P->>S: GET /gatiyatullin_ibragim/en/
     S-->>E: index.html (lang="en"), cached CSS/JS
     E->>LS: setItem("lang", "en")
     E-->>V: page opens at #projects in English
-    Note over V,E: Later, a visit to "/" reads lang=en and redirects to /en/ (gate.js)
+    Note over V,E: Later, a visit to the site root reads lang=en and redirects to /en/ (gate.js)
 ```
 
 ### Component diagram (generator and front-end modules)
@@ -166,7 +167,7 @@ classDiagram
     class main_js {
       initLanguage, initMenu, initTracking
       initReveal, initTimeline, initDialogs
-      initGalleries, initEmbeds with Spotify API
+      initGalleries, initEmbeds
       initMedia, initAnime, initTones
       initKeys, initHero, initShotClock
       initClock, initForm
@@ -198,7 +199,7 @@ classDiagram
 
 **DD-1 — Static generator in Python instead of a framework (React/Next) or PHP templates.**
 - Chosen: `tools/build.py` writes plain HTML for each language.
-- Pros: works on InfinityFree with no runtime, has the fastest possible first paint, is fully readable without JS and needs no `node_modules`. It is also easy to check automatically, because `check.py` parses the output.
+- Pros: works on any static host (InfinityFree, GitHub Pages) with no runtime, has the fastest possible first paint, is fully readable without JS and needs no `node_modules`. It is also easy to check automatically, because `check.py` parses the output.
 - Cons: a build step is needed after every content change. HTML is assembled in Python f-strings, which is less ergonomic than JSX, so the rule "escape every value with `e()`" must be followed by hand.
 - Rejected: PHP includes, because they would put logic on a free host with limited PHP and make the output harder to test offline. A SPA framework was rejected because it means heavier JS, no-JS visitors see nothing, and it is overkill for nine sections.
 
@@ -208,22 +209,30 @@ classDiagram
 
 **DD-3 — Official embeds, loaded lazily, instead of downloaded media.**
 - Pros: no copyright violation, no large files on a free host, and no requests to YouTube or Spotify until the visitor reaches the section.
-- Cons: depends on third parties; a video can be removed or blocked. Mitigated with a poster image, fallback links and the plain Spotify iframe if the API fails. The YouTube interface must be cropped by scaling the iframe ×1.3.
+- Cons: depends on third parties; a video can be removed or blocked. Mitigated with a poster image and fallback links. The Spotify iFrame API (which reports play/pause) was tried and dropped: it needs `unsafe-eval` under the CSP, so the plain embed is used and the disc spins once the visitor clicks into the player. The YouTube interface must be cropped by scaling the iframe ×1.3.
 
-**DD-4 — `mailto:` form instead of a server or third-party form service.**
+**DD-4 — `mailto:` form instead of a server or third-party form service.** The form is shown by JS only: as a no-JS `action="mailto:"` it triggered a mixed-content warning on the HTTPS site.
 - Pros: the site stores no personal data, there is nothing to attack or spam, and it costs nothing.
 - Cons: visitors without a configured mail app cannot use the form. The email address is shown prominently next to it.
 
 **DD-5 — Strict Content-Security-Policy without `unsafe-inline`.**
 - Pros: blocks injected scripts and styles even if an escaping bug slipped through.
-- Cons: no inline `style=""`, so per-item layout needs generated classes (timeline `s6 e12 r2`). Stagger animations use `nth-child` rules, and the Spotify origin must be allowed explicitly for its iFrame API.
+- Cons: no inline `style=""`, so per-item layout needs generated classes (timeline `s6 e12 r2`). Stagger animations use `nth-child` rules. Third-party features that need `unsafe-eval` (the Spotify iFrame API) are not used.
+- On GitHub Pages the policy is sent as `<meta http-equiv="Content-Security-Policy">`, which cannot carry `frame-ancestors`; the Apache headers in `.htaccess` stay for hosts that read them.
+
+**DD-6 — GitHub Pages instead of InfinityFree (hosting change at launch).**
+- Context: the brief suggests InfinityFree. The account and subdomain (`gatiyatullinibragim.page.gd`) were created, but the control panel was unreachable, so files could not be uploaded.
+- Chosen: GitHub Pages, deployed by a GitHub Actions workflow (`.github/workflows/pages.yml`) that builds, runs `check.py` and publishes `dist/` only if every check passes.
+- Pros: free, HTTPS with HSTS, no upload by hand, deploys exactly the tested commit, no daily hit limit.
+- Cons: the site lives under a sub-path, so the generator prefixes root links (`with_base`), JS reads `data-base`, and CSS uses relative URLs. No custom response headers: CSP moves to a `<meta>` tag; `X-Frame-Options`, `nosniff` and `Permissions-Policy` are not sent. GitHub may log visitor IP addresses (now stated in the privacy text).
+- Rejected: Docker hosting, because free container hosts sleep or need a card, and a static site needs no container.
 
 ## 3.6 Licenses of reused components
 
 | Component | License | Use |
 |---|---|---|
 | Fira Sans Extra Condensed, Golos Text, JetBrains Mono (Google Fonts) | SIL Open Font License 1.1 | Typography |
-| YouTube embed, Spotify embed and iFrame API | YouTube / Spotify terms of service | Embedded media; content rights stay with the owners (§2.2) |
+| YouTube embed, Spotify embed | YouTube / Spotify terms of service | Embedded media; content rights stay with the owners (§2.2) |
 | Python standard library | PSF License | Build and check tools |
 | Chromium headless shell (local tool only, not shipped) | BSD-style | CV PDF rendering |
 | Pillow (local tool only, not shipped) | MIT-CMU (HPND) | Portrait processing |

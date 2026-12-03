@@ -1,30 +1,52 @@
-# 6. Deployment (InfinityFree) and launch checklist
+# 6. Deployment (GitHub Pages) and launch checklist
 
-The owner does the account and upload steps. Credentials are never written to the repository or given to the agent.
+Site: **https://gatiyatullin-ibragim.github.io/gatiyatullin_ibragim/** — live since 2026-12-03.
+Credentials are never written to the repository or given to the agent. The `gh` CLI on the owner's machine was already signed in by the owner.
 
-Site: **https://gatiyatullinibragim.page.gd/** (InfinityFree, created by the owner on 2026-12-03).
+## 6.1 Why GitHub Pages (hosting change)
 
-Note: InfinityFree answers non-browser clients (curl, bots) with a JavaScript cookie challenge (`aes.js`, `?i=1`), so header checks are done in a browser (DevTools → Network), not with `curl -I`.
+The site was prepared for InfinityFree (the host suggested in the brief): the owner created the account and the subdomain
+`gatiyatullinibragim.page.gd`. On launch day the InfinityFree control panel was unreachable ("Control Panel … unreachable"), so the
+File Manager showed no `htdocs` and nothing could be uploaded. The owner chose to move to GitHub Pages (design decision DD-6).
+The `.htaccess` file is still built, so the same `dist/` can be uploaded to InfinityFree or any Apache host later.
 
-1. **Account and site.** Sign up at infinityfree.com → *Create account* → choose a free subdomain
-   (e.g. `ibragim-gatiyatullin.infinityfreeapp.com`). Nothing is bought.
-2. **SSL.** Control panel → *Free SSL Certificates* → issue a certificate for the subdomain and wait until it is active.
-   The `.htaccess` HTTPS redirect and HSTS assume SSL is on.
-3. **Base URL.** Put the final address into `content/site.json` → `"baseUrl": "https://<subdomain>"`.
-   This adds canonical and hreflang links, absolute `og:image` and `sitemap.xml` (review R-13).
-4. **Build and check.**
-   `python3 tools/build.py && python3 tools/check.py` → must be 0 failed.
-5. **Upload.** Control panel → *File Manager* → open `htdocs/` → delete the default `index2.html`
-   → upload **the contents** of `dist/` (not the folder itself): `index.html`, `404.html`, `.htaccess`, `robots.txt`,
-   `sitemap.xml`, `kk/`, `ru/`, `en/`, `assets/`. (FTP with FileZilla works too: host, user and password from the panel.)
-   Make sure `.htaccess` is uploaded: hidden files may need to be shown first.
-6. **Test the public URL** (tests T-19…T-22 in `04-testing.md`):
-   - `http://` redirects to `https://`; `curl -I https://<subdomain>/en/` shows CSP, HSTS, nosniff, X-Frame-Options;
-   - `/does-not-exist` shows the 404 page; all three languages open, Kazakh letters render;
-   - no errors in the browser console (CSP); YouTube and Spotify play;
-   - Lighthouse (mobile) accessibility ≥ 90; save the screenshots.
-7. **Manual test** with another person (scenario in `04-testing.md` §4.4).
-8. **Release.** Commit the final `baseUrl`, then `git tag -a v1.0.0 -m "Launch"` and push the tag.
-   Record the URL, final commit SHA, launch date and screenshots in `04_Demo.txt` and the report.
-9. **Hosting limits to note in the report:** daily hit limit, 10 MB per file, no SSH or server logs, possible
-   suspension of inactive free accounts; backup = the Git repository + reproducible build.
+## 6.2 How it is deployed
+
+1. **Base URL.** `content/site.json` → `"baseUrl": "https://gatiyatullin-ibragim.github.io/gatiyatullin_ibragim"`. The generator takes the path (`/gatiyatullin_ibragim`) and prefixes every
+   root link in the HTML; canonical/hreflang links, absolute `og:image`, `sitemap.xml` and the `robots.txt` sitemap line come from the same value.
+   For a local preview at a domain root: `BASE_URL= python3 tools/build.py`.
+2. **Workflow.** `.github/workflows/pages.yml` runs on every push to `main`: checkout → Python 3.12 → `tools/build.py` → `tools/check.py`
+   → upload `dist/` → deploy to Pages. A failing check stops the deployment.
+3. **Pages enabled once** with source "GitHub Actions" (`gh api -X POST repos/gatiyatullin-ibragim/gatiyatullin_ibragim/pages -f build_type=workflow`).
+4. **Release.** `git tag -a v1.0.0 -m "Launch"` on the final commit and `git push origin v1.0.0`.
+
+## 6.3 Launch checks (tests T-18…T-22 in `04-testing.md`)
+
+- `http://` redirects to `https://` (301); HSTS present.
+- `/does-not-exist` → HTTP 404 with the custom page in the saved language.
+- All three languages open, Kazakh letters render, the language switch keeps the section, the gateway remembers the language.
+- No errors in the browser console (CSP), no 4xx resources; YouTube and Spotify load.
+- Lighthouse (mobile, `/en/`): Performance 90, Accessibility 100, Best Practices 100, SEO 100.
+- Screenshots: `docs/launch/` (gateway, kk desktop, en desktop, kk and ru mobile, 404).
+
+## 6.4 Hosting limits (for the report)
+
+- No custom HTTP headers: CSP and Referrer-Policy are sent as `<meta>`; `X-Frame-Options`, `nosniff` and `Permissions-Policy` are not sent.
+- The site is served from a sub-path of `github.io`; a custom domain would cost money and is out of scope.
+- GitHub may log visitor IP addresses; this is stated in the site's privacy text.
+- Soft limits: 1 GB site size, 100 GB/month bandwidth, 10 builds/hour. The site is < 1 MB.
+- Backup and recovery: the Git repository plus the reproducible build; the same `dist/` also runs on InfinityFree (upload to `htdocs/`).
+
+## 6.5 Launch evidence (live site, 2026-12-03)
+
+| Gateway (`/`) | Kazakh, desktop |
+|---|---|
+| ![Language gateway](launch/gateway.jpg) | ![Kazakh page, desktop](launch/kk-desktop.jpg) |
+
+| English, desktop | 404 page |
+|---|---|
+| ![English page, desktop](launch/en-desktop.jpg) | ![404 page](launch/404.jpg) |
+
+| Kazakh, mobile | Russian, mobile |
+|---|---|
+| ![Kazakh page, mobile](launch/kk-mobile.jpg) | ![Russian page, mobile](launch/ru-mobile.jpg) |

@@ -38,6 +38,9 @@ def inline(text: str) -> str:
 
     text = re.sub(r"`([^`]+)`", keep_code, text)
     text = html.escape(text, quote=False)
+    # images: paths are relative to docs/ (launch screenshots)
+    text = re.sub(r"!\[([^\]]*)\]\(([^)\s]+)\)",
+                  lambda m: f'<img class="shot" src="{(DOCS / m.group(2)).resolve().as_uri()}" alt="{m.group(1)}">', text)
     text = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", r'<a href="\2">\1</a>', text)
     text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
     text = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", text)
@@ -158,6 +161,8 @@ hr { border: 0; border-top: 1px solid #ccc; margin: 10pt 0; }
 .cover table { width: auto; font-size: 10pt; }
 .cover td { border: 0; padding: 2pt 14pt 2pt 0; }
 .toc li { margin: 2pt 0; }
+img.shot { width: 100%; border: 1px solid #ccc; }
+td img.shot { width: auto; max-width: 100%; max-height: 95mm; }
 """
 
 

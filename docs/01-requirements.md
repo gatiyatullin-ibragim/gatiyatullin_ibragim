@@ -24,8 +24,8 @@ Goals
 **In scope:** one static site in three languages (kk / ru / en). It has a root language gateway, nine sections per language, a 404 page and a downloadable CV. It works on desktop and mobile.
 
 **Constraints**
-- C-1: Free hosting only (InfinityFree free subdomain). Nothing is bought: no hosting, domain or subscriptions.
-- C-2: InfinityFree serves static files and PHP. Only static files plus `.htaccess` are used: no database and no server mail.
+- C-1: Free hosting only. Nothing is bought: no hosting, domain or subscriptions. The brief suggests InfinityFree; the site was first prepared for it and then moved to **GitHub Pages** (free, HTTPS), because the InfinityFree control panel was unreachable on launch day (owner decision, 2026-12-03, see DD-6).
+- C-2: Only static files are served: no database, no server code and no server mail. `.htaccess` is kept for Apache hosts; on GitHub Pages the CSP is sent as a `<meta>` tag.
 - C-3: Individual work, deadline 2026-12-06 23:59:59.
 - C-4: Only content confirmed by the owner (CV, repositories, the owner's own messages).
 - C-5: Third-party media only through official embeds. Nothing is re-hosted.
@@ -37,9 +37,9 @@ Goals
 | RK-1 | AI-generated text invents achievements or numbers | Medium | High | Every claim traced to the CV or a repository (content inventory, §2). The owner reviews the text. `check.py` rejects placeholders. |
 | RK-2 | Oversharing personal data (phone, address, documents, bystanders) | Medium | High | Privacy classification (§2.3). Phone removed from the public CV. The bystander in the portrait is blurred and EXIF is stripped. Automated phone-number check. |
 | RK-3 | Copyright: music, NBA and anime clips | High | Medium | Official YouTube and Spotify embeds only, credited. Nothing is downloaded or re-hosted. |
-| RK-4 | Free host limits or downtime (InfinityFree daily hit limit, no SSH) | Medium | Medium | Small static release (< 1 MB). The repository and `dist/` are the backup, so a redeploy takes minutes. |
+| RK-4 | Free host limits or downtime (happened: the InfinityFree panel was unreachable at launch) | Medium | Medium | Small static release (< 1 MB). The repository is the backup and the build is reproducible, so the site moved to GitHub Pages in under an hour. GitHub Actions rebuilds and checks every push. |
 | RK-5 | Kazakh text quality or missing glyphs | Medium | Medium | Fonts with Cyrillic Extended (Kazakh letters). Manual review. Check C-06 confirms Kazakh-specific letters are present. |
-| RK-6 | Embeds blocked (network, ad blockers, CSP) | Medium | Low | Poster image and fallback links. A plain Spotify iframe loads if the API script fails. |
+| RK-6 | Embeds blocked (network, ad blockers, CSP) | Medium | Low | Poster image and fallback links. The Spotify player is a plain iframe with an "Open in Spotify" link. |
 | RK-7 | Deadline | Medium | High | Iterations with working releases at each checkpoint. |
 
 **Exclusions (out of scope)**
@@ -125,15 +125,15 @@ Priority: Must / Should / Could (MoSCoW). Status as of 2026-12-03.
 | B-02 | Home with portrait and CV | FR-03 | Must | 1 | Done |
 | B-03 | Education, courses | FR-04, FR-07 | Must | 1 | Done |
 | B-04 | Experience and projects with details | FR-05, FR-06 | Must | 1 → 3 | Done (redesigned in iteration 3) |
-| B-05 | Contact, mailto form, privacy | FR-09–FR-11 | Must | 1 | Done |
+| B-05 | Contact, mail form, privacy | FR-09–FR-11 | Must | 1 | Done |
 | B-06 | Music, basketball, anime with embeds | FR-08, FR-14 | Should | 1 | Done |
 | B-07 | 404 page, gateway | FR-01, FR-12 | Should | 1 | Done |
 | B-08 | Automated checks (`tools/check.py`) | NFR-03–NFR-07 | Must | 1 | Done |
 | B-09 | Colour portrait, Kazakh review, remove achievements and school | NFR-04, owner feedback | Must | 2 | Done |
 | B-10 | Design upgrade: page tones, timeline, case dialogs, scoreboard, finale | FR-05, FR-06, FR-09, FR-13 | Should | 3 | Done |
-| B-11 | Engineering documents, tests, traceability | Tasks 1–3, 6 | Must | 4 | In progress |
-| B-12 | Agentic code review and fixes | Task 7 | Must | 4 | In progress |
-| B-13 | Deploy to InfinityFree, HTTPS, release tag | Task 8 | Must | 5 | To do (owner creates the account) |
+| B-11 | Engineering documents, tests, traceability | Tasks 1–3, 6 | Must | 4 | Done |
+| B-12 | Agentic code review and fixes | Task 7 | Must | 4 | Done |
+| B-13 | Deploy over HTTPS, release tag | Task 8 | Must | 5 | Done (GitHub Pages instead of InfinityFree, DD-6) |
 | B-14 | Manual test with another person | Task 6 | Must | 5 | Not done: owner decision (no tester available) |
 | B-15 | Custom cursor, Open Graph image, self-hosted fonts | — | Could | — | Rejected by the owner (scope) |
 | B-16 | Achievements block, previous school | Brief content list | — | — | Won't do: owner decision |
@@ -147,6 +147,7 @@ Priority: Must / Should / Could (MoSCoW). Status as of 2026-12-03.
 **Iteration 3 — design upgrade** (commit `95b6474`). The owner asked for "the most beautiful, designer-level site". The agent proposed four tiers, and the owner approved tiers 1–3 and rejected tier 4.
 *Changes:* About rebuilt as an ID card, experience timeline, project case dialogs, scoreboard, page tones, keyboard navigation, own Kazakh ornament, and Plans merged into the contact finale. Nine sections instead of ten.
 
-**Iteration 4 — quality** (this checkpoint). Documents, tests, agentic code review and fixes.
+**Iteration 4 — quality** (commits `866d5e1`, `6ad7df5`). Documents, tests, agentic code review and fixes.
 
-**Iteration 5 — launch.** Deploy, test the public URL, manual test with another person, tag `v1.0.0`, reflection.
+**Iteration 5 — launch** (commits `b6f7d80` … `v1.0.0`). Planned: deploy to InfinityFree, test the public URL, manual test with another person, tag, reflection.
+*Checkpoint review:* the InfinityFree control panel was unreachable, so the File Manager showed no `htdocs`. The owner chose to move to GitHub Pages. The site is served there from a sub-path (`/gatiyatullin_ibragim/`), which required base-path support in the generator, a CSP `<meta>` tag and a GitHub Actions workflow. Testing the live site found two problems that the local server could not show: the Spotify iFrame API needs `unsafe-eval` under the CSP (replaced by the plain embed), and the `mailto:` form action caused a mixed-content warning in Lighthouse (the form is now shown only with JS). The manual test with another person was skipped (owner decision).

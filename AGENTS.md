@@ -2,11 +2,12 @@
 
 ## Scope
 Static personal website of Ibragim Gatiyatullin for KBTU Software Engineering TSIS #01.
-Three languages (kk, ru, en), desktop + mobile, hosted on InfinityFree (static files + `.htaccess`, no server code).
+Three languages (kk, ru, en), desktop + mobile, hosted on GitHub Pages under `/gatiyatullin_ibragim/` (static files only, no server code; `.htaccess` kept for Apache hosts).
+Root-relative links get the base path from `baseUrl` at build time; never hard-code the prefix.
 Out of scope: authentication, databases, server-side mail, analytics, paid services.
 
 ## Commands
-- Build: `python3 tools/build.py` → `dist/`
+- Build: `python3 tools/build.py` → `dist/` (`BASE_URL= python3 tools/build.py` for a root-level local preview)
 - Test: `python3 tools/check.py` (must report 0 failed before any commit)
 - Preview: `python3 -m http.server 8090 --directory dist`
 - CV PDF: `./tools/make_cv.sh`
@@ -18,7 +19,7 @@ Out of scope: authentication, databases, server-side mail, analytics, paid servi
 - **Styles** in `assets/css/main.css`, grouped by the numbered sections in its header. Use the tokens in `:root`;
   do not add new colours outside the palette (ink / bone / vermilion accent / ice for the music slide; page tones ink, ice, court, blood).
 - **JS** in `assets/js/main.js`: vanilla, no dependencies, every feature must degrade without JS.
-- No inline `<script>` or `style=""` attributes (the CSP in `.htaccess` forbids them).
+- No inline `<script>` or `style=""` attributes (the CSP in `.htaccess` and the `<meta>` tag forbids them; no `unsafe-eval` either).
 - Accessibility: one `<h1>` per page, labelled controls, visible focus, `alt` on every image,
   `prefers-reduced-motion` respected, touch targets ≥ 44 px.
 - Python standard library only; keep compatibility with Python 3.9. One exception: `tools/portrait.py` (one-off local photo processing) needs Pillow; it is not part of the build or the checks.

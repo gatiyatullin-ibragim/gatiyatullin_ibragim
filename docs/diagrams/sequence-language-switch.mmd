@@ -2,15 +2,15 @@ sequenceDiagram
     actor V as Visitor
     participant P as /ru/ page (main.js)
     participant LS as localStorage
-    participant S as InfinityFree (Apache)
+    participant S as GitHub Pages
     participant E as /en/ page
     V->>P: scrolls to #projects
     P->>P: IntersectionObserver marks "projects" current
     V->>P: clicks "ENG" in the top bar
     P->>LS: setItem("lang", "en")
-    P->>P: link href := "/en/#projects"
-    P->>S: GET /en/
+    P->>P: link href := "/gatiyatullin_ibragim/en/#projects"
+    P->>S: GET /gatiyatullin_ibragim/en/
     S-->>E: index.html (lang="en"), cached CSS/JS
     E->>LS: setItem("lang", "en")
     E-->>V: page opens at #projects in English
-    Note over V,E: Later, a visit to "/" reads lang=en and redirects to /en/ (gate.js)
+    Note over V,E: Later, a visit to the site root reads lang=en and redirects to /en/ (gate.js)

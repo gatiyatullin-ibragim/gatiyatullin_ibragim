@@ -398,7 +398,7 @@
     "privacyTitle": "Privacy",
     "privacy": [
       "This site shows only what I chose to publish: my name, university, work, projects and interests. It does not show my phone number, address, grades or documents.",
-      "There are no accounts, cookies or analytics of my own. The site remembers your language choice in your browser's local storage.",
+      "There are no accounts, cookies or analytics of my own. The site remembers your language choice in your browser's local storage. The site is hosted on GitHub Pages, which may log visitors' IP addresses for security purposes.",
       "Embedded YouTube (privacy-enhanced mode) and Spotify players, and YouTube preview images, load only when you reach their section and are subject to those services’ own privacy policies. Fonts load from Google Fonts on every page, which shares your IP address with Google."
     ],
     "clock": "Almaty time"

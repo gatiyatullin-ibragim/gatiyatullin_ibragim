@@ -66,14 +66,14 @@ The Kazakh translation was produced by the agent and reviewed in two passes. The
 | Copyright | Music and video re-hosted without rights | High likelihood if done naively | Only official embeds, nothing downloaded, every item credited. The fan upload is marked as such. | Low–medium: an embed may be removed by its uploader |
 | False or inflated claims | AI writes impressive but untrue achievements or numbers | Medium | Every number traced to the CV or a repository (§2.1). Achievements block not published. Owner reviewed the content. `check.py` rejects placeholder text. | Low |
 | AI-generated text bias | Generic "passionate developer" tone, Western-centric phrasing, inaccurate Kazakh | Medium | Short factual sentences, no superlatives, Kazakh reviewed separately. The owner's voice is kept (plans text unchanged). | Low |
-| Third-party tracking | YouTube, Spotify and Google Fonts receive the visitor's IP address | Certain when those parts load | YouTube privacy-enhanced domain. Embeds created only when their section is reached. No own analytics or cookies. Disclosed in the privacy statement. | Medium for Google Fonts: they load on every page. Self-hosting was proposed and declined by the owner for this release. Candidate for v1.1. |
-| Account security | Hosting, GitHub or email accounts compromised, site defaced | Low–medium | Owner's accounts with unique passwords and 2FA (recommended to the owner). No credentials in the repository (check B-19, `.gitignore`). FTP credentials never shared with the agent. | Low |
-| Spam to the published email | Address harvested by bots | Medium | Acceptable for a public CV address. The form uses `mailto:`, so no server endpoint can be abused. | Low |
+| Third-party tracking | YouTube, Spotify, Google Fonts and the host (GitHub Pages) receive the visitor's IP address | Certain when those parts load | YouTube privacy-enhanced domain. Embeds created only when their section is reached. No own analytics or cookies. Disclosed in the privacy statement, including the GitHub Pages IP logging. | Medium for Google Fonts: they load on every page. Self-hosting was proposed and declined by the owner for this release. Candidate for v1.1. |
+| Account security | Hosting, GitHub or email accounts compromised, site defaced | Low–medium | Owner's accounts with unique passwords and 2FA (recommended to the owner). No credentials in the repository (check B-19, `.gitignore`). Hosting and GitHub credentials never shared with the agent; the `gh` CLI was signed in by the owner. | Low |
+| Spam to the published email | Address harvested by bots | Medium | Acceptable for a public CV address. The form only opens the visitor's mail app, so no server endpoint can be abused. | Low |
 | Cultural sensitivity | Misuse of the Kazakh ornament | Low | A simple, respectful use of a widely used folk motif as a divider, drawn for this site | Low |
 
 ## 2.5 Safe contact method
 
-The site shows one email address (the same as in the public CV), plus GitHub and LinkedIn. The form does **not** send data anywhere. It validates the input in the page language and then opens the visitor's own mail client with a `mailto:` link.
+The site shows one email address (the same as in the public CV), plus GitHub and LinkedIn. The form does **not** send data anywhere. It validates the input in the page language and then opens the visitor's own mail client with a `mailto:` link. Without JavaScript the form is hidden and the email address is used instead.
 
 As a result:
 - the site stores no personal data;

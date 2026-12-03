@@ -6,8 +6,9 @@ flowchart LR
       B --> D["dist/<br/>/, /kk/, /ru/, /en/, 404.html, assets"]
       D --> K["tools/check.py<br/>83 automated checks"]
     end
-    D -- "upload (File Manager / FTP)" --> IF["InfinityFree htdocs<br/>Apache + .htaccess<br/>HTTPS"]
+    repo -- "git push" --> GA["GitHub Actions<br/>build + check<br/>(stops on a failure)"]
+    GA -- "deploy dist/" --> IF["GitHub Pages<br/>/gatiyatullin_ibragim/<br/>HTTPS + HSTS"]
     IF --> BR["Visitor's browser"]
     BR -. "only near the section" .-> YT["YouTube (nocookie)"]
-    BR -. "only near the section" .-> SP["Spotify embed / iFrame API"]
+    BR -. "only near the section" .-> SP["Spotify embed"]
     BR --> GF["Google Fonts"]

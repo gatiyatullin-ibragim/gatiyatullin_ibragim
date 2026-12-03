@@ -1,9 +1,9 @@
 # Ibragim Gatiyatullin — personal website
 
 Personal website for **Software Engineering — TSIS #01 (KBTU)**: a vibe-coded, three-language
-(Kazakh · Russian · English), responsive static site, hosted on an InfinityFree subdomain over HTTPS.
+(Kazakh · Russian · English), responsive static site, hosted on GitHub Pages over HTTPS.
 
-- **Public URL:** _to be added after deployment_
+- **Public URL:** https://gatiyatullin-ibragim.github.io/gatiyatullin_ibragim/
 - **Vibe-coding tool:** Claude Code (desktop app), model Claude Opus 5.5 (`claude-opus-5-5`)
 - **Owner:** Ibragim Gatiyatullin, 3rd-year Software Engineering student, KBTU
 
@@ -23,7 +23,7 @@ move between slides on desktop.
 | 06 | Music | $uicideboy$ — Antarctica (Spotify embed; the disc spins once you start the player) |
 | 07 | Basketball | Scoreboard (10 years, live shot clock), court lines; Stephen Curry compilation as background |
 | 08 | Anime | Hunter × Hunter, Solo Leveling, Naruto — clicking cuts to another clip; optional sound |
-| 09 | Next / Contact | Plans, "let's talk" marquee in 3 languages, email, live Almaty clock, mailto form, privacy statement |
+| 09 | Next / Contact | Plans, "let's talk" marquee in 3 languages, email, live Almaty clock, mail form (opens the visitor's mail app), privacy statement |
 
 The Kazakh "qoshqar muiz" (ram's horn) ornament is an original SVG drawn for this site, not a copied pattern.
 
@@ -47,9 +47,9 @@ tools/
   portrait.py       prepares the portrait from the original photo (not stored in the repo)
   cv/cv.html        source of the public CV
 docs/               engineering documents (see the list below)
-.htaccess           HTTPS redirect, 404 page, security headers, caching (Apache / InfinityFree)
-robots.txt
-dist/               build output — upload its contents to htdocs (not committed)
+.github/workflows/  pages.yml: build + check + deploy to GitHub Pages on every push to main
+.htaccess           HTTPS redirect, 404 page, security headers, caching (for Apache hosts such as InfinityFree)
+dist/               build output, deployed by the workflow (not committed)
 ```
 
 ## Commands
@@ -63,13 +63,13 @@ python3 -m http.server 8090 --directory dist    # preview at http://localhost:80
 ./tools/make_cv.sh                              # rebuild the CV PDF (needs Chromium)
 ```
 
-## Deploying to InfinityFree
+## Deploying
 
-1. Create the account and a free subdomain; enable the free SSL certificate for it.
-2. `python3 tools/build.py && python3 tools/check.py`
-3. Upload **the contents** of `dist/` (including `.htaccess`) to `htdocs/` via the File Manager or FTP.
-4. Open `https://<subdomain>/` and run the deployed-site tests in `docs/`.
-5. Set `baseUrl` in `content/site.json` to the HTTPS URL and rebuild to add canonical/hreflang links and `sitemap.xml`.
+Pushing to `main` deploys: GitHub Actions builds the site, runs `tools/check.py` and publishes `dist/` to GitHub Pages
+only if every check passes. The site lives under `/gatiyatullin_ibragim/`; the generator adds this prefix from
+`baseUrl` in `content/site.json` (`BASE_URL= python3 tools/build.py` builds for a domain root, e.g. the local preview).
+The same `dist/` also works on an Apache host such as InfinityFree (upload its contents, including `.htaccess`, to `htdocs/`).
+Details and launch checks: `docs/06-deploy.md`.
 
 ## Language switching
 
@@ -95,7 +95,7 @@ language or shows a three-language selector.
 | `docs/03-design.md` | Sitemap, wireframes, architecture, Mermaid diagrams, design decisions, licenses |
 | `docs/04-testing.md` | Automated checks, 23 test cases, traceability, manual test scenario, security review |
 | `docs/05-reflection.md` | Reflection draft |
-| `docs/06-deploy.md` | InfinityFree deployment and launch checklist |
+| `docs/06-deploy.md` | Deployment (GitHub Pages), hosting change, launch checks |
 | `docs/ai-log/` | AI-use record, initial prompt, first output, transcript, agentic review |
 | `docs/deliverables/04_Demo.txt` | Demo file for submission |
 

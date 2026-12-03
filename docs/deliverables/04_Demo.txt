@@ -1,14 +1,14 @@
 Software Engineering — TSIS #01 — Gatiyatullin Ibragim
 Vibe-Coded Personal Website
 
-Public URL (HTTPS):  https://gatiyatullinibragim.page.gd/
-  Kazakh:   https://gatiyatullinibragim.page.gd/kk/
-  Russian:  https://gatiyatullinibragim.page.gd/ru/
-  English:  https://gatiyatullinibragim.page.gd/en/
+Public URL (HTTPS):  https://gatiyatullin-ibragim.github.io/gatiyatullin_ibragim/
+  Kazakh:   https://gatiyatullin-ibragim.github.io/gatiyatullin_ibragim/kk/
+  Russian:  https://gatiyatullin-ibragim.github.io/gatiyatullin_ibragim/ru/
+  English:  https://gatiyatullin-ibragim.github.io/gatiyatullin_ibragim/en/
 Source repository:   https://github.com/gatiyatullin-ibragim/gatiyatullin_ibragim
 Final commit:        [to be filled: full SHA of tag v1.0.0]
 Release tag:         v1.0.0
-Launch date:         [to be filled: 2026-12-0X]
+Launch date:         2026-12-03
 
 Vibe-coding platform: Claude Code (Claude desktop app, Code tab), model Claude Opus 5.5 (claude-opus-5-5).
 AI-use record: docs/ai-log/README.md in the repository; exact prompts and responses in 03_AI_Evidence.pdf.
@@ -16,17 +16,20 @@ AI-use record: docs/ai-log/README.md in the repository; exact prompts and respon
 Test credentials: none. The site has no login (authentication was optional and is not implemented;
 there is no private content).
 
-Hosting: InfinityFree free plan, static files + .htaccess only (no PHP, no database). Nothing was purchased.
+Hosting: GitHub Pages (free), deployed by GitHub Actions after the automated checks pass. Nothing was purchased.
+The site was first prepared for InfinityFree, but its control panel was unreachable on launch day, so the owner
+moved it to GitHub Pages (docs/06-deploy.md, design decision DD-6).
 
 Known limitations:
-- No manual test with a second person was carried out (owner's decision); all other tests are recorded in the report.
+- No manual test with a second person was carried out (owner's decision); browser tests ran in Chromium only.
 - Achievements and the previous high-school name are not published (the owner's decision on privacy and relevance).
-- The contact form opens the visitor's own email app (mailto:); visitors without a configured mail app should
-  copy the email address shown next to the form. The site itself stores and sends nothing.
+- The contact form needs JavaScript and opens the visitor's own email app; without JS or a mail app, the email
+  address shown next to it is used. The site itself stores and sends nothing.
 - Background videos and the music player are third-party embeds (YouTube privacy-enhanced mode, Spotify).
   They can be unavailable if the uploader removes them or a network blocks them; posters and links remain.
   The Naruto clip and the Stephen Curry compilation are fan uploads (no official versions exist) and are marked as such.
-- Without a Spotify login the player plays a 30-second preview.
+- Without a Spotify login the player plays a 30-second preview. The disc animation starts when the visitor clicks
+  into the player (the Spotify API that reports play/pause is not compatible with the site's security policy).
 - Fonts are loaded from Google Fonts (disclosed in the privacy statement); self-hosting is planned for v1.1.
-- InfinityFree free hosting has a daily hit limit and no server logs or SSH; the site can be redeployed from the
-  repository in minutes (tools/build.py → upload dist/).
+- GitHub Pages cannot send custom HTTP headers: the Content-Security-Policy is a <meta> tag, and X-Frame-Options,
+  nosniff and Permissions-Policy are not sent. HTTPS and HSTS are provided by GitHub.

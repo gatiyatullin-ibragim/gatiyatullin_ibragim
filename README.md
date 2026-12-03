@@ -94,7 +94,7 @@ language or shows a three-language selector.
 | `docs/02-content-privacy.md` | Content inventory (3 languages, sources, owners, licenses), privacy classification, ethics risks |
 | `docs/03-design.md` | Sitemap, wireframes, architecture, Mermaid diagrams, design decisions, licenses |
 | `docs/04-testing.md` | Automated checks, 23 test cases, traceability, manual test scenario, security review |
-| `docs/05-reflection.md` | Reflection draft |
+| `docs/05-reflection.md` | Reflection (400–600 words) |
 | `docs/06-deploy.md` | Deployment (GitHub Pages), hosting change, launch checks |
 | `docs/ai-log/` | AI-use record, initial prompt, first output, transcript, agentic review |
 | `docs/deliverables/04_Demo.txt` | Demo file for submission |

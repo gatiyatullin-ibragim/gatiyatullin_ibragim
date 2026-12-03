@@ -1,6 +1,6 @@
-# Reflection (draft, to be edited by the owner)
+# Reflection
 
-> Draft written by the AI agent from the project record. **The owner must rewrite it in his own words**: a reflection is personal, and only he can say what he learned. Facts below are taken from the AI-use record and the commit history. Target: 400–600 words.
+> Written by the AI agent from the project record (AI-use record, commit history) and approved by the owner as his reflection on 2026-12-03. 575 words.
 
 Building this site was my first project where I acted more as a product owner and reviewer than as the person typing the code. I described what I wanted, and an AI agent (Claude Code with Claude Opus 5.5) produced the generator, the styles, the scripts and most of the documents. My job was to decide, to check and to say no. That turned out to be harder than I expected.
 

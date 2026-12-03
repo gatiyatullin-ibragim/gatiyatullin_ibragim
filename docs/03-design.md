@@ -100,7 +100,7 @@ flowchart LR
       A["assets/<br/>css · js · img · cv"] --> B
       H[".htaccess<br/>robots.txt"] --> B
       B --> D["dist/<br/>/, /kk/, /ru/, /en/, 404.html, assets"]
-      D --> K["tools/check.py<br/>78 automated checks"]
+      D --> K["tools/check.py<br/>83 automated checks"]
     end
     D -- "upload (File Manager / FTP)" --> IF["InfinityFree htdocs<br/>Apache + .htaccess<br/>HTTPS"]
     IF --> BR["Visitor's browser"]
@@ -161,12 +161,12 @@ classDiagram
     }
     class check_py {
       +check_content()  C-01…C-07
-      +check_dist()     B-01…B-19
+      +check_dist()     B-01…B-20
     }
     class main_js {
       initLanguage, initMenu, initTracking
       initReveal, initTimeline, initDialogs
-      initGalleries, initEmbeds (Spotify API)
+      initGalleries, initEmbeds with Spotify API
       initMedia, initAnime, initTones
       initKeys, initHero, initShotClock
       initClock, initForm

@@ -1,0 +1,22 @@
+flowchart TD
+    root["/ — language gateway<br/>(redirects to the saved language)"]
+    root --> kk["/kk/ — Қазақша"]
+    root --> ru["/ru/ — Русский"]
+    root --> en["/en/ — English"]
+    nf["/404.html — not found<br/>(all three languages)"]
+    cv["/assets/cv/…CV.pdf"]
+    subgraph page["Each language page (one long page, 9 slides)"]
+      s1["#home — 01 Intro + CV"] --> s2["#about — 02 Education"]
+      s2 --> s3["#experience — 03 Timeline"]
+      s3 --> s4["#projects — 04 Projects"]
+      s4 -.-> dlg["Case dialogs ×3"]
+      s4 --> s5["#courses — 05 Courses"]
+      s5 --> s6["#music — 06 Music"]
+      s6 --> s7["#sport — 07 Basketball"]
+      s7 --> s8["#anime — 08 Anime"]
+      s8 --> s9["#contact — 09 Next / Contact"]
+    end
+    kk --> page
+    ru --> page
+    en --> page
+    s1 --> cv

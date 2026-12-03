@@ -1,0 +1,42 @@
+classDiagram
+    class build_py {
+      +load() site, langs
+      +page(site, langs, code) str
+      +gateway(site, langs) str
+      +not_found(site, langs) str
+      +build()
+      -e(text) str  «escapes every value»
+      -v(path) str  «?v=hash cache busting»
+    }
+    class SectionRenderers {
+      +s_home() +s_about() +s_experience()
+      +s_projects() +s_courses() +s_music()
+      +s_sport() +s_anime() +s_contact()
+      +topbar() +footer() +ornament()
+    }
+    class check_py {
+      +check_content()  C-01…C-07
+      +check_dist()     B-01…B-20
+    }
+    class main_js {
+      initLanguage, initMenu, initTracking
+      initReveal, initTimeline, initDialogs
+      initGalleries, initEmbeds with Spotify API
+      initMedia, initAnime, initTones
+      initKeys, initHero, initShotClock
+      initClock, initForm
+    }
+    class gate_js {
+      redirect to saved language
+      404 language block
+    }
+    class Content {
+      site.json
+      kk.json / ru.json / en.json
+    }
+    build_py --> SectionRenderers : uses
+    build_py --> Content : reads
+    check_py --> Content : validates
+    check_py --> build_py : checks its output (dist/)
+    SectionRenderers ..> main_js : data-* hooks
+    build_py ..> gate_js : links in gateway / 404

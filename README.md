@@ -98,3 +98,7 @@ language or shows a three-language selector.
 | `docs/06-deploy.md` | InfinityFree deployment and launch checklist |
 | `docs/ai-log/` | AI-use record, initial prompt, first output, transcript, agentic review |
 | `docs/deliverables/04_Demo.txt` | Demo file for submission |
+
+Submission PDFs: `python3 tools/report.py` → `out/01_Report.pdf`, `out/03_AI_Evidence.pdf` (not committed).
+Diagrams: edit the Mermaid blocks in `docs/03-design.md`, then `MMDC=<path to mmdc> ./tools/diagrams.sh`
+(mermaid-cli is a local dev tool only, installed outside the repository).

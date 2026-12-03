@@ -1,0 +1,13 @@
+flowchart LR
+    subgraph repo["Repository"]
+      C["content/*.json<br/>kk · ru · en · site"] --> B["tools/build.py<br/>(generator)"]
+      A["assets/<br/>css · js · img · cv"] --> B
+      H[".htaccess<br/>robots.txt"] --> B
+      B --> D["dist/<br/>/, /kk/, /ru/, /en/, 404.html, assets"]
+      D --> K["tools/check.py<br/>83 automated checks"]
+    end
+    D -- "upload (File Manager / FTP)" --> IF["InfinityFree htdocs<br/>Apache + .htaccess<br/>HTTPS"]
+    IF --> BR["Visitor's browser"]
+    BR -. "only near the section" .-> YT["YouTube (nocookie)"]
+    BR -. "only near the section" .-> SP["Spotify embed / iFrame API"]
+    BR --> GF["Google Fonts"]

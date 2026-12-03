@@ -34,7 +34,7 @@ FONTS = ("https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:ita
 
 # Same policy as .htaccess, also sent as <meta> for hosts without custom headers (GitHub Pages).
 # frame-ancestors cannot be set by <meta>; X-Frame-Options covers it on Apache.
-CSP = ("default-src 'self'; script-src 'self' https://open.spotify.com; "
+CSP = ("default-src 'self'; script-src 'self' https://open.spotify.com https://embed-cdn.spotifycdn.com; "
        "style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; "
        "img-src 'self' data: https://i.ytimg.com; "
        "frame-src https://www.youtube-nocookie.com https://open.spotify.com; connect-src 'self'; "

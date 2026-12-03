@@ -806,6 +806,7 @@ body.is-playing .disc { animation-play-state: running; }
 .clock time { font: 800 2.2rem/1 var(--f-display); color: var(--bone); letter-spacing: 0.02em; }
 .clock__tz { color: var(--accent); }
 .form { display: grid; gap: 1.1rem; align-content: start; max-width: 36rem; }
+.form[hidden] { display: none; }
 .field { display: grid; gap: 0.4rem; }
 .field label { font-size: 0.9rem; color: var(--bone-dim); }
 .field input, .field textarea {

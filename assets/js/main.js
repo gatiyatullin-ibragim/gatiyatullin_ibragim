@@ -473,6 +473,8 @@
     var name = form.elements.name;
     var msg = form.elements.message;
     var status = $("[data-form-status]", form);
+    // the form is hidden in the HTML: without JS it could only submit to the page itself (review R-02)
+    form.hidden = false;
     form.noValidate = true;   // with JS, the translated messages replace the browser's own
 
     function setError(field, text) {

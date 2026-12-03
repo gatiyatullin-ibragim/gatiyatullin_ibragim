@@ -587,7 +587,7 @@ def s_contact(site: dict, t: dict) -> str:
         </ul>
         <p class="clock mono"><span>{e(c['clock'])}</span> <time data-clock>--:--</time> <span class="clock__tz">{e(site['timezoneLabel'])}</span></p>
       </div>
-      <form class="form" data-form action="mailto:{e(person['email'])}" method="post" enctype="text/plain" data-to="{e(person['email'])}" data-subject="{e(f['subject'])}"
+      <form class="form" data-form hidden data-to="{e(person['email'])}" data-subject="{e(f['subject'])}"
             data-err-required="{e(f['errRequired'])}" data-err-name="{e(f['errNameShort'])}"
             data-err-message="{e(f['errMessageShort'])}" data-err-long="{e(f['errTooLong'])}" data-ok="{e(f['ok'])}" data-reveal>
         <h3 class="minihead mono">{e(f['title'])}</h3>

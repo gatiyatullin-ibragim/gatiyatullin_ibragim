@@ -1,6 +1,6 @@
 {
   "_comment": "Language-neutral data shared by all three language versions. Text lives in kk.json / ru.json / en.json under the same ids.",
-  "baseUrl": "https://gatiyatullinibragim.page.gd",
+  "baseUrl": "https://gatiyatullin-ibragim.github.io/gatiyatullin_ibragim",
   "languages": [
     "kk",
     "ru",

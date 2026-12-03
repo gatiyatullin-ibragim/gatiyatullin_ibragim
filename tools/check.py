@@ -12,12 +12,13 @@ import re
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
 DIST = ROOT / "dist"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build import SECTIONS  # noqa: E402  the section list has one source of truth (review R-11)
+from build import SECTIONS, base_path  # noqa: E402  one source of truth (review R-11)
 
 ALLOWED_EMPTY: set[str] = set()          # paths that may legitimately be empty
 FORBIDDEN = re.compile(r"lorem ipsum|TODO|FIXME|placeholder|\+7\s?\(?7\d\d", re.I)
@@ -196,6 +197,9 @@ def check_dist(site: dict, langs: dict[str, dict]) -> None:
             continue
         p = PageParser()
         p.feed(html)
+        prefix = base_path(site)
+        if prefix:   # links carry the base path (GitHub Pages); map them back to dist/
+            p.links = [h[len(prefix):] if h.startswith(prefix + "/") else h for h in p.links]
         code = rel.parts[0] if len(rel.parts) > 1 else None
         if code:
             record(f"B-03[{rel}]", p.html_lang == code, f"{rel}: <html lang> is '{p.html_lang}', expected '{code}'")

@@ -12,21 +12,51 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
+import re
 import shutil
 import sys
+from urllib.parse import urlparse
 from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
 DIST = ROOT / "dist"
-STATIC = ["assets", ".htaccess", "robots.txt"]
+STATIC = ["assets", ".htaccess"]
 
 SECTIONS = ["home", "about", "experience", "projects", "courses",
             "music", "sport", "anime", "contact"]
 
 FONTS = ("https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:ital,wght@0,500;0,700;0,800;1,800"
          "&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap")
+
+
+# Same policy as .htaccess, also sent as <meta> for hosts without custom headers (GitHub Pages).
+# frame-ancestors cannot be set by <meta>; X-Frame-Options covers it on Apache.
+CSP = ("default-src 'self'; script-src 'self' https://open.spotify.com; "
+       "style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; "
+       "img-src 'self' data: https://i.ytimg.com; "
+       "frame-src https://www.youtube-nocookie.com https://open.spotify.com; connect-src 'self'; "
+       "base-uri 'self'; form-action 'self' mailto:; object-src 'none'")
+
+
+def base_path(site: dict) -> str:
+    """Path part of the public URL, e.g. "/gatiyatullin_ibragim" on GitHub Pages, "" at a domain root.
+    The BASE_URL environment variable overrides site.json (BASE_URL= builds for a local root preview)."""
+    return urlparse(site_base_url(site)).path.rstrip("/")
+
+
+def site_base_url(site: dict) -> str:
+    return os.environ.get("BASE_URL", site.get("baseUrl", "")).rstrip("/")
+
+
+ROOT_LINK = re.compile(r'(\b(?:href|src|srcset|action|data-embed-src)=")/(?!/)')
+
+
+def with_base(html_text: str, prefix: str) -> str:
+    """Prefix every root-relative URL in the generated HTML with the base path."""
+    return ROOT_LINK.sub(lambda m: m.group(1) + prefix + "/", html_text) if prefix else html_text
 
 
 def v(path: str) -> str:
@@ -61,17 +91,19 @@ def ext_link(href: str, text: str, t: dict, cls: str = "") -> str:
 
 def head(site: dict, t: dict, code: str, title: str, description: str, path: str) -> str:
     alternates = ""
-    base = site.get("baseUrl", "").rstrip("/")
+    base = site_base_url(site)
     if base:
         alternates = "".join(
             f'<link rel="alternate" hreflang="{c}" href="{e(base)}/{c}/">' for c in site["languages"]
         ) + f'<link rel="alternate" hreflang="x-default" href="{e(base)}/">' \
             + f'<link rel="canonical" href="{e(base)}{e(path)}">'
     return f"""<!DOCTYPE html>
-<html lang="{code}" dir="ltr">
+<html lang="{code}" dir="ltr" data-base="{e(base_path(site))}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="{e(CSP)}">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>{e(title)}</title>
 <meta name="description" content="{e(description)}">
 <meta name="author" content="{e(t['hero']['first'])} {e(t['hero']['last'])}">
@@ -677,7 +709,7 @@ def not_found(site: dict, langs: dict) -> str:
 
 
 def sitemap(site: dict) -> str | None:
-    base = site.get("baseUrl", "").rstrip("/")
+    base = site_base_url(site)
     if not base:
         return None
     urls = "".join(f"<url><loc>{e(base)}/{c}/</loc></url>" for c in site["languages"])
@@ -687,6 +719,7 @@ def sitemap(site: dict) -> str | None:
 
 def build() -> None:
     site, langs = load()
+    prefix = base_path(site)
     if DIST.exists():
         shutil.rmtree(DIST)
     DIST.mkdir()
@@ -699,9 +732,14 @@ def build() -> None:
     for code in site["languages"]:
         out = DIST / code
         out.mkdir()
-        (out / "index.html").write_text(page(site, langs, code), encoding="utf-8")
-    (DIST / "index.html").write_text(gateway(site, langs), encoding="utf-8")
-    (DIST / "404.html").write_text(not_found(site, langs), encoding="utf-8")
+        (out / "index.html").write_text(with_base(page(site, langs, code), prefix), encoding="utf-8")
+    (DIST / "index.html").write_text(with_base(gateway(site, langs), prefix), encoding="utf-8")
+    (DIST / "404.html").write_text(with_base(not_found(site, langs), prefix), encoding="utf-8")
+    robots = "User-agent: *\nAllow: /\n"
+    if site_base_url(site):
+        robots += f"Sitemap: {site_base_url(site)}/sitemap.xml\n"
+    (DIST / "robots.txt").write_text(robots, encoding="utf-8")
+    (DIST / ".nojekyll").write_text("", encoding="utf-8")   # GitHub Pages: serve files as they are
     sm = sitemap(site)
     if sm:
         (DIST / "sitemap.xml").write_text(sm, encoding="utf-8")

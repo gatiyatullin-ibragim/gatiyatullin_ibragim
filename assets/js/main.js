@@ -19,7 +19,8 @@
       a.addEventListener("click", function () {
         var code = a.getAttribute("data-lang-link");
         try { localStorage.setItem("lang", code); } catch (e) { /* ignore */ }
-        a.href = "/" + code + "/" + (location.hash || "");
+        // keep the generated href (it already contains the base path) and carry the current section
+        a.href = a.getAttribute("href").split("#")[0] + (location.hash || "");
       });
     });
   }

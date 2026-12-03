@@ -21,14 +21,17 @@
   }
 
   var pref = saved();
-  var isRoot = location.pathname === "/" || location.pathname === "/index.html";
+  // base path of the site ("" at a domain root, "/gatiyatullin_ibragim" on GitHub Pages)
+  var base = document.documentElement.getAttribute("data-base") || "";
+  var isRoot = location.pathname === base + "/" || location.pathname === base + "/index.html";
   if (isRoot && pref && LANGS.indexOf(pref) !== -1) {
-    location.replace("/" + pref + "/" + location.hash);
+    location.replace(base + "/" + pref + "/" + location.hash);
     return;
   }
 
   document.addEventListener("DOMContentLoaded", function () {
     document.documentElement.classList.add("js");
+    document.documentElement.classList.add("js-ready");   // tells boot.js the script runs (review R-01)
     var lang = pref || guess();
 
     document.querySelectorAll("[data-lang-link]").forEach(function (a) {

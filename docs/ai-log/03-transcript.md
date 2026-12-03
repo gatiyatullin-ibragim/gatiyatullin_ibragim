@@ -3,7 +3,7 @@
 Tool: Claude Code (Claude desktop app, Code tab) · Model: Claude Opus 5.5 (`claude-opus-5-5`).
 Extracted from the Claude Code session logs. Prompts are verbatim (Russian, as typed). Responses are the agent's
 complete text output for each prompt; tool calls (file edits, shell commands, browser actions) are summarised
-in brackets and their raw outputs are omitted.
+in brackets and their raw outputs are omitted. Two third-party email addresses from the assignment text are redacted.
 
 ## Prompt 01 — 2026-12-03 12:40 UTC
 
@@ -329,7 +329,7 @@ demonstration.
 incomplete.
 Submission details
 Definition of done
-Please send email to kibo.kz.contact.01@gmail.com indicating 
+Please send email to [submission email redacted] indicating 
 Software Engineering - TSIS #01 - Your Surname & Name
 Example of topic of message:
 Software Engineering - TSIS #01 - Aldamuratov Jomart
@@ -338,10 +338,10 @@ Submission details
 DEADLINE: December 06, 2026 23:59:59
 Submission details
 Submission details
-Please do not send your work to z.aldamuratov@kbtu.kz (even in 
+Please do not send your work to [instructor email redacted] (even in 
 carbon copy [cc]), because it is creating double work and confusion. 
-Teaching Assistants check kibo.kz.contact.01@gmail.com account 
-while I check z.aldamuratov@kbtu.kz. We may confuse and may 
+Teaching Assistants check [submission email redacted] account 
+while I check [instructor email redacted]. We may confuse and may 
 ignore your work by trusting each other.
 Submission details
 Submission details
@@ -400,7 +400,7 @@ if it remains incomplete.
 - `03_AI_Evidence.pdf`: точные промпты и полные ответы, минимум 6 диалогов, с оценкой;
 - `04_Demo.txt`: HTTPS URL, ID финального коммита, тестовые логины (если есть авторизация), ограничения.
 
-Письмо отправляется только на kibo.kz.contact.01@gmail.com, тема: `Software Engineering - TSIS #01 - Фамилия Имя`. Также нужно указать использованную vibe-coding платформу.
+Письмо отправляется только на [submission email redacted], тема: `Software Engineering - TSIS #01 - Фамилия Имя`. Также нужно указать использованную vibe-coding платформу.
 
 **Дедлайн: 6 декабря 2026, 23:59:59.** Сегодня 3 декабря, то есть осталось около 3 дней. Пересдачи нет, неправильный формат означает отказ.
 
@@ -795,7 +795,7 @@ Now updating the memory note and committing.
 - **GitHub:** создайте пустой публичный репозиторий, например `personal-website`, и пришлите ссылку. Я подключу его, но отправлю код только после вашего «да».
 - **InfinityFree:** зарегистрируйтесь и создайте бесплатный поддомен с SSL. Пароли мне не присылайте: загрузить файлы из `dist/` можно через их файловый менеджер, я подскажу как.
 - **Ручной тест:** найдите одного человека, который 10–15 минут пройдётся по сайту на телефоне по моему сценарию. Его имя в отчёт не попадёт без согласия.
-- **Письмо** на kibo.kz.contact.01@gmail.com в конце отправляете вы сами.
+- **Письмо** на [submission email redacted] в конце отправляете вы сами.
 
 Начинаю с документов для отчёта?
 
@@ -859,6 +859,125 @@ The safety net works: without `main.js` the text becomes visible again after 4 s
 
 Tests and the security review are written. The last step is the AI evidence: the brief requires exact prompts and full responses, so I'll pull them from the session logs.
 
-*[tools used: update_plan ×1, Bash ×2, Write ×1]*
+*[tools used: update_plan ×1, Bash ×5, Write ×1]*
+
+Tests, the code review and the AI log are done. Next I'm drafting the reflection, the `04_Demo.txt` template and the deploy instructions, then committing.
+
+*[tools used: Write ×1, Bash ×5]*
+
+Всё, что я мог сделать без ваших аккаунтов, готово. Изменения закоммичены локально двумя коммитами, в GitHub ничего не отправлено. Проверки `tools/check.py` проходят: 83 из 83 на Python 3.14 и на 3.9.
+
+**Документы для отчёта** (в [docs/](docs/)):
+- [01-requirements.md](docs/01-requirements.md): аудитория, цели, риски, исключения, 14 функциональных и 8 нефункциональных требований, 9 пользовательских историй с 16 критериями Given/When/Then, бэклог и 5 итераций, привязанных к коммитам.
+- [02-content-privacy.md](docs/02-content-privacy.md): весь контент с источниками и лицензиями, что из личных данных публикуется, а что нет, риски приватности и этики.
+- [03-design.md](docs/03-design.md): карта сайта, макеты для компьютера и телефона, четыре Mermaid-диаграммы (архитектура, последовательность, компоненты), пять проектных решений с плюсами и минусами.
+- [04-testing.md](docs/04-testing.md): 23 теста, таблица трассировки, сценарий ручного теста и проверка безопасности. 17 тестов я прогнал в браузере, все прошли. Остальные 6 можно сделать только на опубликованном сайте или с живым человеком.
+- [06-deploy.md](docs/06-deploy.md): пошаговая инструкция по публикации на InfinityFree.
+- [04_Demo.txt](docs/deliverables/04_Demo.txt): шаблон, ссылки и номер финального коммита впишу после публикации.
+
+**Ревью кода агентом.** Отдельный агент только читал код и нашёл 14 проблем. 10 я принял, 2 исправил по-своему, 2 отклонил с объяснением — всё записано в [05-agent-review.md](docs/ai-log/05-agent-review.md). Самые серьёзные:
+- если основной скрипт не загружался, имя на первом экране оставалось невидимым;
+- без JavaScript текст из формы попадал в адресную строку.
+
+Отклонил я замену фанатских клипов и отказ от размытого баскетбольного фона: оба противоречат вашим пожеланиям по дизайну. По ходу ревью также поправил контраст, размер кнопок на телефоне и мобильное меню, а в тексте о приватности теперь упомянуты Google Fonts.
+
+**Доказательства работы с ИИ.** В журнале 7 записей, включая планирование, реализацию, тестирование, отладку, рефакторинг и ревью. Точные промпты и полные ответы я вытащил из логов сессии в [03-transcript.md](docs/ai-log/03-transcript.md). Перед сдачей обновлю его, чтобы туда попали последние сообщения.
+
+**Рефлексия.** Черновик на 575 слов лежит в [05-reflection.md](docs/05-reflection.md), но это личный текст: перепишите его своими словами.
+
+**Что нужно от вас:**
+1. Создать публичный репозиторий на GitHub и прислать ссылку.
+2. Создать аккаунт на InfinityFree, бесплатный поддомен и SSL (шаги 1–2 в инструкции) и прислать адрес сайта.
+3. Найти человека для ручного теста на 10–15 минут.
+
+Для PDF-отчёта хорошо бы вставить диаграммы картинками. Для этого нужен официальный пакет `@mermaid-js/mermaid-cli`: он скачивается через npx, весит около 150 МБ и тянет за собой Chromium. Без него диаграммы будут в отчёте как исходный код — по заданию этого достаточно.
+
+Установить mermaid-cli для картинок диаграмм в PDF?
+
+---
+
+## Prompt 09 — 2026-12-03 15:00 UTC
+
+**Prompt (verbatim):**
+
+```text
+Да, установи
+```
+
+**Response:**
+
+*[tools used: update_plan ×1, Bash ×1]*
+
+Installed in about 30 seconds, without its own copy of Chromium: it will use the headless browser already on the machine. Now extracting the diagrams and rendering them.
+
+*[tools used: Bash ×2, Read ×2]*
+
+Rendering works. Two small fixes in the diagram sources:
+- The component diagram still says B-19; there are now 20 checks.
+- The "(Spotify API)" parentheses split the `main_js` block in two.
+
+*[tools used: Bash ×1]*
+
+Diagrams are re-rendered. Now the report builder: a standard-library script that turns the documents into HTML and prints them to PDF through the headless browser.
+
+*[tools used: Write ×1, Bash ×1, update_plan ×2, Read ×1, Browser.browser_batch ×2, Browser.javascript_tool ×1]*
+
+Both PDFs render correctly, with 19 tables and 4 diagrams in the report. One small fix: IDs like "FR-01" wrap onto two lines in the first column. Fixing that and committing.
+
+*[tools used: Bash ×1, SendUserFile ×1]*
+
+Установил mermaid-cli. В отчёте теперь четыре диаграммы картинками, и я собрал черновики обоих PDF — они выше.
+
+- **Установка.** Пакет `@mermaid-js/mermaid-cli` стоит во временной папке вне проекта, около 30 секунд установки. Своего Chromium он не скачивал: использует headless-браузер, который уже был на компьютере.
+- **Диаграммы.** Карта сайта, архитектура, диаграмма последовательности (смена языка) и диаграмма компонентов лежат в [docs/diagrams/](docs/diagrams/) в двух видах: исходник Mermaid и картинка SVG. По заданию нужны именно исходники Mermaid или PlantUML, поэтому они в репозитории.
+- **Перерисовка.** После правки диаграмм в [03-design.md](docs/03-design.md) их пересобирает скрипт [tools/diagrams.sh](tools/diagrams.sh).
+- **PDF.** Скрипт [tools/report.py](tools/report.py) собирает из документов `out/01_Report.pdf` (26 страниц) и `out/03_AI_Evidence.pdf` (25 страниц). Я посмотрел отчёт в браузере: таблицы, диаграммы и код отображаются правильно. Папка `out/` в git не попадает.
+
+Проверки сайта по-прежнему проходят (83 из 83), всё закоммичено локально.
+
+В отчёте пока стоят пометки «[to be filled…]» на месте адреса сайта, ссылки на репозиторий и номера финального коммита. После публикации я впишу их и пересоберу оба PDF одной командой.
+
+Чтобы двигаться дальше, нужно от вас:
+1. Ссылка на пустой публичный репозиторий GitHub.
+2. Адрес сайта на InfinityFree (шаги 1–2 в [06-deploy.md](docs/06-deploy.md)).
+3. Человек для ручного теста.
+4. Рефлексия в [05-reflection.md](docs/05-reflection.md), переписанная своими словами.
+
+---
+
+## Prompt 10 — 2026-12-03 15:10 UTC
+
+**Prompt (verbatim):**
+
+```text
+https://github.com/gatiyatullin-ibragim/gatiyatullin_ibragim.git
+http://gatiyatullinibragim.page.gd/?i=1 вот хостинг
+обойдемся без тестера
+рефлексию пока оставь ту что ты написал потом я напишу отдельно
+```
+
+**Response:**
+
+*[tools used: update_plan ×1, Bash ×2]*
+
+The host is InfinityFree's anti-bot challenge page, which only real browsers pass, so I'll test it in the browser. The GitHub repo exists and is empty.
+
+*[tools used: Browser.browser_batch ×1]*
+
+HTTPS already works and the domain shows the InfinityFree placeholder page. Setting the site address in the config and building the release.
+
+*[tools used: Bash ×1]*
+
+The `og:image` link is still relative. Making it absolute.
+
+*[tools used: Bash ×3]*
+
+Now the release archive, and recording the decision to skip the manual tester in the documents.
+
+*[tools used: Bash ×4]*
+
+The transcript has the assignment's contact emails, including the teacher's personal one. I'll redact them before anything goes into the public repository.
+
+*[tools used: Bash ×2]*
 
 ---

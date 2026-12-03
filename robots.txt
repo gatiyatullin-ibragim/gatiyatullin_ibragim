@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://gatiyatullinibragim.page.gd/sitemap.xml

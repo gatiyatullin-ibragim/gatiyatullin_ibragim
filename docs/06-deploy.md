@@ -2,6 +2,10 @@
 
 The owner does the account and upload steps. Credentials are never written to the repository or given to the agent.
 
+Site: **https://gatiyatullinibragim.page.gd/** (InfinityFree, created by the owner on 2026-12-03).
+
+Note: InfinityFree answers non-browser clients (curl, bots) with a JavaScript cookie challenge (`aes.js`, `?i=1`), so header checks are done in a browser (DevTools → Network), not with `curl -I`.
+
 1. **Account and site.** Sign up at infinityfree.com → *Create account* → choose a free subdomain
    (e.g. `ibragim-gatiyatullin.infinityfreeapp.com`). Nothing is bought.
 2. **SSL.** Control panel → *Free SSL Certificates* → issue a certificate for the subdomain and wait until it is active.

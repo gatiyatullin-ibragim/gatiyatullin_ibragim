@@ -1,11 +1,11 @@
 Software Engineering — TSIS #01 — Gatiyatullin Ibragim
 Vibe-Coded Personal Website
 
-Public URL (HTTPS):  [to be filled at launch: https://<subdomain>.infinityfreeapp.com/]
-  Kazakh:   [URL]/kk/
-  Russian:  [URL]/ru/
-  English:  [URL]/en/
-Source repository:   [to be filled: https://github.com/<user>/<repo>]
+Public URL (HTTPS):  https://gatiyatullinibragim.page.gd/
+  Kazakh:   https://gatiyatullinibragim.page.gd/kk/
+  Russian:  https://gatiyatullinibragim.page.gd/ru/
+  English:  https://gatiyatullinibragim.page.gd/en/
+Source repository:   https://github.com/gatiyatullin-ibragim/gatiyatullin_ibragim
 Final commit:        [to be filled: full SHA of tag v1.0.0]
 Release tag:         v1.0.0
 Launch date:         [to be filled: 2026-12-0X]
@@ -19,6 +19,7 @@ there is no private content).
 Hosting: InfinityFree free plan, static files + .htaccess only (no PHP, no database). Nothing was purchased.
 
 Known limitations:
+- No manual test with a second person was carried out (owner's decision); all other tests are recorded in the report.
 - Achievements and the previous high-school name are not published (the owner's decision on privacy and relevance).
 - The contact form opens the visitor's own email app (mailto:); visitors without a configured mail app should
   copy the email address shown next to the form. The site itself stores and sends nothing.

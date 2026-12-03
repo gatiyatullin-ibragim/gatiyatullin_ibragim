@@ -134,7 +134,7 @@ Priority: Must / Should / Could (MoSCoW). Status as of 2026-12-03.
 | B-11 | Engineering documents, tests, traceability | Tasks 1–3, 6 | Must | 4 | In progress |
 | B-12 | Agentic code review and fixes | Task 7 | Must | 4 | In progress |
 | B-13 | Deploy to InfinityFree, HTTPS, release tag | Task 8 | Must | 5 | To do (owner creates the account) |
-| B-14 | Manual test with another person | Task 6 | Must | 5 | To do |
+| B-14 | Manual test with another person | Task 6 | Must | 5 | Not done: owner decision (no tester available) |
 | B-15 | Custom cursor, Open Graph image, self-hosted fonts | — | Could | — | Rejected by the owner (scope) |
 | B-16 | Achievements block, previous school | Brief content list | — | — | Won't do: owner decision |
 

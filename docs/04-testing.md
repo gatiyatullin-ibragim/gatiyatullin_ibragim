@@ -54,7 +54,7 @@ Result on 2026-12-03, after the review fixes: **83 passed, 0 warnings, 0 failed*
 | T-20 | Browser compatibility | Open the deployed site in Chrome, Safari (macOS), Firefox, iOS Safari, Android Chrome | Same layout, menu, dialogs, embeds | Chromium ✅. Others: ⏳ *pending deploy* (manual test with the tester's phone) |
 | T-21 | Deployed security | `curl -I https://…/en/`; open `http://…` | 301 to HTTPS; CSP, HSTS, nosniff, X-Frame-Options, Referrer-Policy, Permissions-Policy present; no CSP errors in the console | ⏳ *Pending deploy* |
 | T-22 | Lighthouse | Lighthouse (mobile) on the deployed `/en/` | Accessibility ≥ 90 | ⏳ *Pending deploy* |
-| T-23 | Manual test with another person | Scenario §4.4 on the tester's own phone | Tasks completed without help; problems logged | ⏳ *Pending (owner arranges a tester)* |
+| T-23 | Manual test with another person | Scenario §4.4 on the tester's own phone | Tasks completed without help; problems logged | ❌ *Not performed: the owner decided to go without a second tester (2026-12-03). Known gap against the brief; the scenario stays ready for v1.1.* |
 
 ## 4.3 Traceability
 
@@ -73,7 +73,7 @@ Result on 2026-12-03, after the review fixes: **83 passed, 0 warnings, 0 failed*
 | FR-12 | AC-16 | T-19 | ⏳ |
 | FR-13 | AC-11, AC-12 | T-11, T-12, T-14 | ✅ |
 | NFR-01 | AC-10 | T-10, T-11 | ✅ |
-| NFR-02 | — | T-23 | ⏳ |
+| NFR-02 | — | T-23 (not performed), T-03, T-14 | ⚠️ Partly: navigation checked by scripts, no external tester |
 | NFR-03 | AC-11 | T-01 (B-06, B-10…B-12), T-12, T-13, T-22 | ✅ / T-22 ⏳ |
 | NFR-04 | AC-15 | T-01 (C-03, B-16), T-16 | ✅ |
 | NFR-05 | — | T-01 (B-14, B-19, B-20), T-21, §4.5 | ✅ / T-21 ⏳ |
@@ -82,6 +82,8 @@ Result on 2026-12-03, after the review fixes: **83 passed, 0 warnings, 0 failed*
 | NFR-08 | — | T-17, T-18, T-20 | ✅ / T-20 ⏳ |
 
 ## 4.4 Manual test with another person (scenario)
+
+> **Status:** not performed. The owner decided to submit without a second tester. The scenario is kept so the test can be run later without changes.
 
 The tester uses their own phone and the deployed URL, without help. The observer (the owner) notes time, hesitations and problems only, never the tester's personal data. The tester's name is recorded only with their consent; otherwise "Tester A".
 

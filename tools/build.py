@@ -81,7 +81,7 @@ def head(site: dict, t: dict, code: str, title: str, description: str, path: str
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(description)}">
 <meta property="og:locale" content="{ {'kk': 'kk_KZ', 'ru': 'ru_RU', 'en': 'en_US'}[code] }">
-<meta property="og:image" content="/assets/img/portrait.jpg">
+<meta property="og:image" content="{e(base)}{e(site['portrait']['jpg'])}">
 {alternates}
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <script src="{v('/assets/js/boot.js')}"></script>

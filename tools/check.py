@@ -16,6 +16,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
 DIST = ROOT / "dist"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build import SECTIONS  # noqa: E402  the section list has one source of truth (review R-11)
 
 ALLOWED_EMPTY: set[str] = set()          # paths that may legitimately be empty
 FORBIDDEN = re.compile(r"lorem ipsum|TODO|FIXME|placeholder|\+7\s?\(?7\d\d", re.I)
@@ -68,9 +70,17 @@ class PageParser(HTMLParser):
         self.buttons_without_type = 0
         self.inputs: list[dict] = []
         self.labels_for: set[str] = set()
+        self.inline_styles = 0       # style="" attributes (forbidden by the CSP)
+        self.inline_scripts = 0      # <script> without src, or on*="" handlers
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if "style" in a:
+            self.inline_styles += 1
+        if any(k.startswith("on") for k in a):
+            self.inline_scripts += 1
+        if tag == "script" and "src" not in a:
+            self.inline_scripts += 1
         if "id" in a:
             self.ids.append(a["id"])
         if tag == "html":
@@ -86,6 +96,8 @@ class PageParser(HTMLParser):
             self.h1 += 1
         elif tag == "img":
             self.imgs.append(a)
+            if a.get("src"):
+                self.links.append(a["src"])
         elif tag == "a" and "href" in a:
             self.links.append(a["href"])
         elif tag == "link" and a.get("rel") in ("stylesheet", "icon"):
@@ -191,12 +203,12 @@ def check_dist(site: dict, langs: dict[str, dict]) -> None:
             record(f"B-04[{rel}]", p.title.strip() == expect_title, f"{rel}: page title is translated")
             record(f"B-05[{rel}]", p.meta_desc == langs[code]["meta"]["description"], f"{rel}: meta description is translated")
             record(f"B-06[{rel}]", p.h1 == 1, f"{rel}: exactly one <h1> (found {p.h1})")
-            for s in ("home", "about", "experience", "projects", "courses", "music", "sport", "anime", "contact"):
+            for s in SECTIONS:
                 if s not in p.ids:
                     record(f"B-07[{rel}]", False, f"{rel}: section #{s} missing")
                     break
             else:
-                record(f"B-07[{rel}]", True, f"{rel}: all 9 sections present")
+                record(f"B-07[{rel}]", True, f"{rel}: all {len(SECTIONS)} sections present")
             lang_links = [h for h in p.links if re.fullmatch(r"/(kk|ru|en)/", h)]
             record(f"B-08[{rel}]", {"/kk/", "/ru/", "/en/"} <= set(lang_links), f"{rel}: links to all three languages")
             labelled = all(i.get("id") in p.labels_for for i in p.inputs)
@@ -205,6 +217,9 @@ def check_dist(site: dict, langs: dict[str, dict]) -> None:
         no_alt = [i.get("src") for i in p.imgs if "alt" not in i]
         record(f"B-10[{rel}]", not no_alt, f"{rel}: every <img> has an alt attribute" + (f" — {no_alt}" if no_alt else ""))
         record(f"B-12[{rel}]", p.buttons_without_type == 0, f"{rel}: every <button> has an explicit type")
+        record(f"B-20[{rel}]", p.inline_styles == 0 and p.inline_scripts == 0,
+               f"{rel}: no inline style=\"\", inline <script> or on* handlers (CSP)"
+               + (f" — {p.inline_styles} style, {p.inline_scripts} script" if p.inline_styles or p.inline_scripts else ""))
         dup = sorted({i for i in p.ids if p.ids.count(i) > 1})
         record(f"B-13[{rel}]", not dup, f"{rel}: element ids are unique" + (f" — {dup}" if dup else ""))
         broken = []

@@ -13,6 +13,8 @@ Options -Indexes
 </IfModule>
 
 <IfModule mod_headers.c>
+  # HSTS: browsers honour it only over HTTPS, so it is harmless before SSL is switched on
+  Header always set Strict-Transport-Security "max-age=31536000"
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set X-Frame-Options "SAMEORIGIN"
@@ -22,8 +24,10 @@ Options -Indexes
 
 <IfModule mod_expires.c>
   ExpiresActive On
-  ExpiresByType text/css "access plus 7 days"
-  ExpiresByType application/javascript "access plus 7 days"
+  # CSS and JS are linked with a content hash (?v=...), so a new version always gets a new URL
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
   ExpiresByType image/webp "access plus 30 days"
   ExpiresByType image/jpeg "access plus 30 days"
   ExpiresByType image/svg+xml "access plus 30 days"

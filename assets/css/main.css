@@ -13,7 +13,7 @@
   --ink-3: #1b1b1e;
   --bone: #ece7dd;
   --bone-dim: #a9a398;
-  --mute: #75706a;
+  --mute: #8a847c;          /* about 5:1 on ink (review R-07) */
   --line: rgb(236 231 221 / 0.14);
   --line-strong: rgb(236 231 221 / 0.32);
   --accent: #e8462a;          /* vermilion: ties basketball orange, anime red and the hero */
@@ -157,7 +157,7 @@ body::after {
 .lang ul { display: flex; gap: 0.25rem; }
 .lang a {
   display: inline-flex; align-items: center; justify-content: center;
-  min-width: 44px; min-height: 36px; padding: 0 0.5rem;
+  min-width: 44px; min-height: 44px; padding: 0 0.5rem;
   font-family: var(--f-mono); font-size: var(--fs-mono); letter-spacing: 0.06em;
   text-decoration: none; opacity: 0.6;
   transition: opacity 0.2s;
@@ -295,6 +295,7 @@ main { display: block; }
   display: inline-flex; gap: 0.4rem; align-items: center;
   text-decoration: none; border-bottom: 1px solid var(--line-strong);
   padding-bottom: 0.15rem;
+  min-height: 44px;   /* touch target */
   transition: border-color 0.2s, color 0.2s;
 }
 .link-arrow:hover { color: var(--accent); border-color: var(--accent); }
@@ -340,7 +341,7 @@ main { display: block; }
 .media-bar a { color: var(--bone); }
 .media-bar__btns { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .media-toggle {
-  min-height: 40px; padding: 0 0.9rem;
+  min-height: 44px; padding: 0 0.9rem;
   border: 1px solid var(--line-strong);
   transition: border-color 0.2s, background 0.2s, color 0.2s;
 }
@@ -440,11 +441,11 @@ main { display: block; }
 }
 .card__fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem 1rem; align-content: start; }
 .card__f--wide { grid-column: 1 / -1; }
-.card__f dt { font-size: 0.62rem; color: #6b655b; margin-bottom: 0.15rem; }
+.card__f dt { font-size: 0.62rem; color: rgb(12 12 13 / 0.7); margin-bottom: 0.15rem; }
 .card__f dd { font: 700 1.05rem/1.15 var(--f-display); text-transform: uppercase; }
 .card__foot { padding: 0 1.2rem 1rem; display: grid; gap: 0.5rem; }
 .card__foot .orn { stroke: var(--ink); height: 14px; opacity: 0.55; }
-.card__foot .mono { font-size: 0.6rem; color: #6b655b; }
+.card__foot .mono { font-size: 0.6rem; color: rgb(12 12 13 / 0.7); }
 .stats { display: grid; grid-template-columns: repeat(2, 1fr); margin-top: 4rem; border-top: 1px solid var(--line-strong); }
 .stats li { padding: 1.5rem 1rem 1.5rem 0; border-bottom: 1px solid var(--line); }
 .stat__v { display: block; font: 800 clamp(2.6rem, 1.6rem + 3.4vw, 5.2rem)/0.9 var(--f-display); color: var(--accent); }
@@ -579,7 +580,7 @@ main { display: block; }
 .case__repo { margin-top: 1.6rem; }
 
 /* without JS the project cases are shown inline under the cards */
-html:not(.js) .case { display: block; position: static; height: auto; border-top: 1px solid var(--line); }
+html:not(.js) .case, .case.case--inline { display: block; position: static; height: auto; border-top: 1px solid var(--line); }
 
 /* 5.5 Courses */
 .course-list { border-top: 1px solid var(--line-strong); }
@@ -793,6 +794,7 @@ body.is-playing .disc { animation-play-state: running; }
   font: 700 clamp(1.35rem, 0.4rem + 3.4vw, 3.1rem)/1.05 var(--f-display);
   text-transform: lowercase; text-decoration: none;
   border-bottom: 2px solid var(--accent);
+  padding: 0.6rem 0 0.25rem; min-height: 44px;   /* touch target */
   overflow-wrap: anywhere;
   transition: color 0.2s;
 }
@@ -969,7 +971,7 @@ body.is-playing .disc { animation-play-state: running; }
   :root { --rail: 0px; --bar-h: 3.5rem; }
   .rail, .lang--top, .bar__now, .foot__keys { display: none; }
   .bar__menu { display: inline-flex; }
-  .bar__brand { position: static; width: auto; height: auto; }
+  .bar__brand { position: static; width: auto; height: auto; min-height: 44px; min-width: 44px; justify-content: start; }
   .bar { padding: 0 var(--pad); }
   .hero__photo img { object-position: 58% 20%; }
   .hero__shade { background: linear-gradient(0deg, rgb(12 12 13 / 0.97) 8%, rgb(12 12 13 / 0.6) 55%, rgb(12 12 13 / 0.15) 100%); }

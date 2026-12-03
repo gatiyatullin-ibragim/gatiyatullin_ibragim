@@ -392,13 +392,14 @@
       "errNameShort": "The name should be at least 2 characters.",
       "errMessageShort": "The message should be at least 10 characters.",
       "errTooLong": "The message is too long (1,000 characters maximum).",
-      "ok": "Your email app should open now."
+      "ok": "Your email app should open now.",
+      "subject": "Website"
     },
     "privacyTitle": "Privacy",
     "privacy": [
       "This site shows only what I chose to publish: my name, university, work, projects and interests. It does not show my phone number, address, grades or documents.",
       "There are no accounts, cookies or analytics of my own. The site remembers your language choice in your browser's local storage.",
-      "Embedded YouTube (privacy-enhanced mode) and Spotify players load only when you reach their section and are subject to those services' own privacy policies."
+      "Embedded YouTube (privacy-enhanced mode) and Spotify players, and YouTube preview images, load only when you reach their section and are subject to those services’ own privacy policies. Fonts load from Google Fonts on every page, which shares your IP address with Google."
     ],
     "clock": "Almaty time"
   },

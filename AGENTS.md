@@ -21,7 +21,7 @@ Out of scope: authentication, databases, server-side mail, analytics, paid servi
 - No inline `<script>` or `style=""` attributes (the CSP in `.htaccess` forbids them).
 - Accessibility: one `<h1>` per page, labelled controls, visible focus, `alt` on every image,
   `prefers-reduced-motion` respected, touch targets ≥ 44 px.
-- Python standard library only; keep compatibility with Python 3.9.
+- Python standard library only; keep compatibility with Python 3.9. One exception: `tools/portrait.py` (one-off local photo processing) needs Pillow; it is not part of the build or the checks.
 
 ## Content rules (privacy and truthfulness)
 - Only facts confirmed by the owner (CV, repositories, owner's messages). No invented achievements, numbers or quotes.

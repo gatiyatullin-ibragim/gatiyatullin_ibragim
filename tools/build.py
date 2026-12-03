@@ -293,8 +293,8 @@ def s_experience(site: dict, t: dict) -> str:
       <h2 class="title" id="xp-title" data-reveal>{e(x['title'])}</h2>
       <p class="lead" data-reveal>{e(x['lead'])}</p>
     </div>
-    <div class="tl" data-reveal>
-      <p class="tl__year mono" aria-hidden="true">2026</p>
+    <div class="tl" data-reveal data-year="{site['timelineYear']}">
+      <p class="tl__year mono" aria-hidden="true">{site['timelineYear']}</p>
       <ol class="tl__months mono" aria-hidden="true">{months}</ol>
       <ul class="tl__rows" aria-label="{e(x['hint'])}">{''.join(bars)}</ul>
       <span class="tl__now" aria-hidden="true"></span>
@@ -554,9 +554,9 @@ def s_contact(site: dict, t: dict) -> str:
           <li>{ext_link(person['github'], 'GitHub <span aria-hidden="true">↗</span>', t)}</li>
           <li>{ext_link(person['linkedin'], 'LinkedIn <span aria-hidden="true">↗</span>', t)}</li>
         </ul>
-        <p class="clock mono"><span>{e(c['clock'])}</span> <time data-clock>--:--</time> <span class="clock__tz">UTC+5</span></p>
+        <p class="clock mono"><span>{e(c['clock'])}</span> <time data-clock>--:--</time> <span class="clock__tz">{e(site['timezoneLabel'])}</span></p>
       </div>
-      <form class="form" data-form novalidate data-to="{e(person['email'])}"
+      <form class="form" data-form action="mailto:{e(person['email'])}" method="post" enctype="text/plain" data-to="{e(person['email'])}" data-subject="{e(f['subject'])}"
             data-err-required="{e(f['errRequired'])}" data-err-name="{e(f['errNameShort'])}"
             data-err-message="{e(f['errMessageShort'])}" data-err-long="{e(f['errTooLong'])}" data-ok="{e(f['ok'])}" data-reveal>
         <h3 class="minihead mono">{e(f['title'])}</h3>

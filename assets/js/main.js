@@ -10,6 +10,7 @@
   var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || doc).querySelectorAll(sel)); };
 
   root.classList.add("js");
+  root.classList.add("js-ready");   // tells boot.js that the script really runs
 
   /* ---------- 1. Language: remember choice, keep the current section ---------- */
   function initLanguage() {
@@ -35,6 +36,12 @@
       menu.hidden = !open;
       label.textContent = label.getAttribute(open ? "data-close-text" : "data-open-text");
       doc.body.style.overflow = open ? "hidden" : "";
+      // the full-screen menu is modal: the page behind it must not take focus (review R-06)
+      ["main", ".foot"].forEach(function (sel) {
+        var el = $(sel);
+        if (!el) return;
+        if (open) el.setAttribute("inert", ""); else el.removeAttribute("inert");
+      });
       if (open) { var first = $("a", menu); if (first) first.focus(); }
     }
     btn.addEventListener("click", function () { setOpen(menu.hidden); });
@@ -101,10 +108,13 @@
     });
     // "today" marker: position inside the 12-month grid
     var now = $(".tl__now");
-    if (now) {
+    var tl = $(".tl[data-year]");
+    if (now && tl) {
       var d = new Date();
-      if (d.getFullYear() === 2026) {
-        var start = new Date(2026, 0, 1), end = new Date(2027, 0, 1);
+      var year = parseInt(tl.getAttribute("data-year"), 10);
+      if (year < d.getFullYear()) now.hidden = true;   // the timeline is in the past: no "today" marker
+      if (d.getFullYear() === year) {
+        var start = new Date(year, 0, 1), end = new Date(year + 1, 0, 1);
         now.style.left = ((d - start) / (end - start) * 100).toFixed(2) + "%";
       }
     }
@@ -114,7 +124,13 @@
   function initDialogs() {
     $$("[data-dialog-open]").forEach(function (btn) {
       var dlg = doc.getElementById(btn.getAttribute("data-dialog-open"));
-      if (!dlg || typeof dlg.showModal !== "function") return;   // old browser: details stay reachable via no-JS styles
+      if (!dlg) return;
+      if (typeof dlg.showModal !== "function") {
+        // old browser without <dialog>: show the case inline and hide the button (review R-03)
+        dlg.classList.add("case--inline");
+        btn.hidden = true;
+        return;
+      }
       btn.addEventListener("click", function () {
         dlg.showModal();
         doc.body.style.overflow = "hidden";
@@ -298,7 +314,6 @@
       sections.forEach(function (s) {
         var st = mediaState.get(s);
         if (doc.hidden) $$(".bgvid", s).forEach(stopVideo); else syncSection(s);
-        return st;
       });
     });
   }
@@ -392,6 +407,12 @@
         window.scrollTo({ top: Math.max(cur.offsetTop, y - vh * 0.85), behavior: reduceMotion ? "auto" : "smooth" });
         return;
       }
+      if (dir > 0 && (i === slides.length - 1 || dir === 99)) {
+        // past the last slide: go to the very end so the footer is reachable (review R-04)
+        ev.preventDefault();
+        window.scrollTo({ top: doc.documentElement.scrollHeight, behavior: reduceMotion ? "auto" : "smooth" });
+        return;
+      }
       var next = Math.max(0, Math.min(slides.length - 1, i + dir));
       ev.preventDefault();
       window.scrollTo({ top: slides[next].offsetTop, behavior: reduceMotion ? "auto" : "smooth" });
@@ -469,6 +490,7 @@
     var name = form.elements.name;
     var msg = form.elements.message;
     var status = $("[data-form-status]", form);
+    form.noValidate = true;   // with JS, the translated messages replace the browser's own
 
     function setError(field, text) {
       var out = doc.getElementById(field.id + "-err");
@@ -497,7 +519,7 @@
         if (err && !firstBad) firstBad = f;
       });
       if (firstBad) { firstBad.focus(); return; }
-      var subject = "Website — " + name.value.trim();
+      var subject = form.getAttribute("data-subject") + " — " + name.value.trim();
       var href = "mailto:" + form.getAttribute("data-to") +
         "?subject=" + encodeURIComponent(subject) +
         "&body=" + encodeURIComponent(msg.value.trim() + "\n\n— " + name.value.trim());
@@ -507,22 +529,10 @@
   }
 
   function init() {
-    initLanguage();
-    initMenu();
-    initTracking();
-    initReveal();
-    initTimeline();
-    initDialogs();
-    initGalleries();
-    initEmbeds();
-    initMedia();
-    initAnime();
-    initTones();
-    initKeys();
-    initHero();
-    initShotClock();
-    initClock();
-    initForm();
+    // each feature is independent: one failing (e.g. a blocked embed API) must not stop the others
+    [initLanguage, initMenu, initTracking, initReveal, initTimeline, initDialogs, initGalleries, initEmbeds, initMedia, initAnime, initTones, initKeys, initHero, initShotClock, initClock, initForm].forEach(function (fn) {
+      try { fn(); } catch (err) { if (window.console) console.error(err); }
+    });
   }
   if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", init); else init();
 })();

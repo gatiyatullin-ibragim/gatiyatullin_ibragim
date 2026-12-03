@@ -170,13 +170,6 @@ def s_home(site: dict, t: dict) -> str:
 
 def s_about(t: dict) -> str:
     a = t["about"]
-    school = ""
-    if a.get("school"):
-        school = f"""<div class="edu__block" data-reveal>
-        <p class="edu__label mono">{e(a['schoolLabel'])}</p>
-        <p class="edu__name">{e(a['school'])}</p>
-      </div>"""
-    ach = "".join(f"<li>{e(x)}</li>" for x in a["achievements"])
     extra = "".join(f"<li>{e(x)}</li>" for x in a["extra"])
     return f"""<section class="slide about" id="about" aria-labelledby="about-title">
   <div class="wrap">
@@ -191,13 +184,8 @@ def s_about(t: dict) -> str:
           <p class="edu__line">{e(a['major'])}</p>
           <p class="edu__line edu__line--dim">{e(a['year'])} · {e(a['city'])}</p>
         </div>
-        {school}
       </div>
       <div class="about__lists">
-        <div data-reveal>
-          <h3 class="minihead mono">{e(a['achTitle'])}</h3>
-          <ol class="ticks">{ach}</ol>
-        </div>
         <div data-reveal>
           <h3 class="minihead mono">{e(a['extraTitle'])}</h3>
           <ul class="ticks ticks--plain">{extra}</ul>

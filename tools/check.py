@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
 DIST = ROOT / "dist"
 
-ALLOWED_EMPTY = {"about.school"}          # filled by the owner later; build omits it when empty
+ALLOWED_EMPTY: set[str] = set()          # paths that may legitimately be empty
 FORBIDDEN = re.compile(r"lorem ipsum|TODO|FIXME|placeholder|\+7\s?\(?7\d\d", re.I)
 KAZAKH_LETTERS = set("әғқңөұүһіӘҒҚҢӨҰҮҺІ")
 
@@ -127,12 +127,6 @@ def check_content(site: dict, langs: dict[str, dict]) -> None:
         record(f"C-02[{code}]", not empty, f"{code}.json has no empty strings" + (f" — {empty[:5]}" if empty else ""))
         bad = [p for p, v in leaves(data) if isinstance(v, str) and FORBIDDEN.search(v)]
         record(f"C-03[{code}]", not bad, f"{code}.json has no placeholders or phone numbers" + (f" — {bad}" if bad else ""))
-        for p in ALLOWED_EMPTY:
-            node = data
-            for part in p.split("."):
-                node = node.get(part, "") if isinstance(node, dict) else ""
-            if not node:
-                record(f"C-04[{code}]", False, f"{code}: required content '{p}' is still empty (owner to fill)", warn=True)
 
     # every id in site.json has text in every language
     for code, data in langs.items():

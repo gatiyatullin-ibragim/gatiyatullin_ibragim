@@ -75,12 +75,16 @@
       items.forEach(function (el) { el.classList.add("is-in"); });
       return;
     }
+    // the first screen never waits for the observer: it animates in right after the first frame
+    var heroItems = $$(".hero [data-reveal]");
+    // setTimeout, not requestAnimationFrame: rAF never fires in a background tab, which left the hero empty
+    setTimeout(function () { heroItems.forEach(function (el) { el.classList.add("is-in"); }); }, 60);
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); }
       });
     }, { threshold: 0.12, rootMargin: "0px 0px -5% 0px" });
-    items.forEach(function (el) { io.observe(el); });
+    items.forEach(function (el) { if (heroItems.indexOf(el) === -1) io.observe(el); });
   }
 
   /* ---------- 5. Experience accordion (one open at a time) ---------- */

@@ -42,7 +42,7 @@
     "cvOpen": "Open CV",
     "cvDownload": "Download PDF",
     "scroll": "Scroll",
-    "photoAlt": "Black-and-white photo of Ibragim in a dark suit and tie, sitting in an armchair in a café and looking to the side"
+    "photoAlt": "Photo of Ibragim in a dark suit and tie, sitting in an armchair in a café and looking to the side"
   },
   "about": {
     "title": "Education",
@@ -52,14 +52,6 @@
     "major": "BSc in Software Engineering",
     "year": "3rd year · graduating in 2028",
     "city": "Almaty",
-    "schoolLabel": "High school",
-    "school": "",
-    "achTitle": "Achievements",
-    "achievements": [
-      "Decentraton 6.0 hackathon: built Mobile Support Copilot with a team — an AI service that triages player support tickets in 4 languages",
-      "Auto-Recruiter, my open-source Go project: cut my own weekly job-search time from about 10–12 hours to 1–2",
-      "Notification service load-tested at 3,000 RPS: 30,000 of 30,000 requests succeeded"
-    ],
     "extraTitle": "Outside the classroom",
     "extra": [
       "KBTU University Development Team — a student team of 8 developers building tools for 1,000+ students",
@@ -174,11 +166,36 @@
     "lead": "Subjects I have completed and where I used them.",
     "usedIn": "Used in",
     "items": [
-      { "code": "OOP", "name": "Object-Oriented Programming", "desc": "Classes, encapsulation, inheritance, polymorphism and abstraction; modelling a domain with UML.", "used": "University Information System in Java" },
-      { "code": "SE", "name": "Software Engineering", "desc": "Requirements, user stories, UML design, testing, code review and iterative delivery.", "used": "This website" },
-      { "code": "ADS", "name": "Algorithms and Data Structures", "desc": "Complexity analysis, sorting, trees, heaps, hashing and graph algorithms.", "used": "Lab work in C++" },
-      { "code": "GO", "name": "Golang", "desc": "Go syntax and tooling, interfaces, goroutines and channels, testing and benchmarks.", "used": "Auto-Recruiter, notification service" },
-      { "code": "HL", "name": "Backend for Highloaded Environments", "desc": "Load balancing, caching, gRPC, database tuning, partitioning, pooling and replication.", "used": "Backend for High-Load" }
+      {
+        "code": "OOP",
+        "name": "Object-Oriented Programming",
+        "desc": "Classes, encapsulation, inheritance, polymorphism and abstraction; modelling a domain with UML.",
+        "used": "University Information System in Java"
+      },
+      {
+        "code": "SE",
+        "name": "Software Engineering",
+        "desc": "Requirements, user stories, UML design, testing, code review and iterative delivery.",
+        "used": "This website"
+      },
+      {
+        "code": "ADS",
+        "name": "Algorithms and Data Structures",
+        "desc": "Complexity analysis, sorting, trees, heaps, hashing and graph algorithms.",
+        "used": "Lab work in C++"
+      },
+      {
+        "code": "GO",
+        "name": "Golang",
+        "desc": "Go syntax and tooling, interfaces, goroutines and channels, testing and benchmarks.",
+        "used": "Auto-Recruiter, notification service"
+      },
+      {
+        "code": "HL",
+        "name": "Backend for Highloaded Environments",
+        "desc": "Load balancing, caching, gRPC, database tuning, partitioning, pooling and replication.",
+        "used": "Backend for High-Load"
+      }
     ]
   },
   "music": {
@@ -197,16 +214,31 @@
     "yearsLabel": "years on the court",
     "lead": "Basketball has been part of my life for ten years. Today I play for the KBTU faculty team.",
     "text": "Stephen Curry is the player I watch the most: he changed how the game is played from beyond the arc. The video in the background is a compilation of his threes.",
-    "points": ["KBTU faculty team", "Favourite player — Stephen Curry"]
+    "points": [
+      "KBTU faculty team",
+      "Favourite player — Stephen Curry"
+    ]
   },
   "anime": {
     "title": "Anime",
     "lead": "Three series. Pick one — the background changes.",
     "now": "Now playing",
     "items": {
-      "hxh": { "name": "Hunter × Hunter", "jp": "ハンター×ハンター", "note": "Chimera Ant arc: Gon's transformation." },
-      "solo": { "name": "Solo Leveling", "jp": "俺だけレベルアップな件", "note": "Season 2: Sung Jinwoo against the Ant King." },
-      "naruto": { "name": "Naruto", "jp": "ナルト", "note": "The night the Nine-Tails attacks Konoha." }
+      "hxh": {
+        "name": "Hunter × Hunter",
+        "jp": "ハンター×ハンター",
+        "note": "Chimera Ant arc: Gon's transformation."
+      },
+      "solo": {
+        "name": "Solo Leveling",
+        "jp": "俺だけレベルアップな件",
+        "note": "Season 2: Sung Jinwoo against the Ant King."
+      },
+      "naruto": {
+        "name": "Naruto",
+        "jp": "ナルト",
+        "note": "The night the Nine-Tails attacks Konoha."
+      }
     },
     "scream": "なんでだよ"
   },
@@ -214,9 +246,18 @@
     "title": "Next",
     "lead": "Where I am heading.",
     "items": [
-      { "when": "2026 — 2027", "what": "Go deeper into backend and distributed systems: Go, Kafka and PostgreSQL in production on the KBTU Development Team." },
-      { "when": "2028", "what": "Finish my BSc in Software Engineering at KBTU." },
-      { "when": "After", "what": "Work as a backend engineer on high-load products and keep building AI-assisted tools like Auto-Recruiter." }
+      {
+        "when": "2026 — 2027",
+        "what": "Go deeper into backend and distributed systems: Go, Kafka and PostgreSQL in production on the KBTU Development Team."
+      },
+      {
+        "when": "2028",
+        "what": "Finish my BSc in Software Engineering at KBTU."
+      },
+      {
+        "when": "After",
+        "what": "Work as a backend engineer on high-load products and keep building AI-assisted tools like Auto-Recruiter."
+      }
     ]
   },
   "contact": {

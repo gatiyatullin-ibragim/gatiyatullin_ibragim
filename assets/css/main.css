@@ -325,7 +325,7 @@ main { display: block; }
 .hero__photo img {
   width: 100%; height: 100%;
   object-fit: cover; object-position: 72% 28%;
-  filter: grayscale(1) contrast(1.08) brightness(0.78) blur(1.5px);
+  filter: brightness(0.86) saturate(0.95) blur(1.2px);
   transform: scale(1.04);
 }
 .hero__shade {
@@ -724,7 +724,7 @@ html:not(.js) .sheet { display: block; position: static; width: auto; margin: 2r
 .js .pj:nth-child(3).is-in { transition-delay: 0.2s; }
 .js .hero__photo img { animation: hero-in 1.8s var(--ease) both; }
 
-@keyframes hero-in { from { transform: scale(1.14); filter: grayscale(1) brightness(0.3) blur(6px); } }
+@keyframes hero-in { from { transform: scale(1.14); filter: brightness(0.3) blur(6px); } }
 @keyframes sheet-in { from { opacity: 0; transform: translateY(24px); } }
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes snow { to { transform: translateY(50%); } }
@@ -764,6 +764,8 @@ html:not(.js) .sheet { display: block; position: static; width: auto; margin: 2r
   .about__lead { grid-area: lead; }
   .edu { grid-area: edu; }
   .about__lists { grid-area: lists; grid-template-columns: 1fr 1fr; gap: 5rem; }
+  .about__lists > :only-child { grid-column: 1 / -1; }
+  .about__lists > :only-child .ticks { grid-template-columns: 1fr 1fr; column-gap: 5rem; }
   .xp__btn { grid-template-columns: 4rem 1fr auto auto; grid-template-areas: "idx co meta sign"; }
   .xp__idx { padding-top: 0; align-self: center; }
   .xp__meta { text-align: right; max-width: 26ch; }

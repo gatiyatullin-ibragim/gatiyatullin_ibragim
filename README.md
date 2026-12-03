@@ -13,8 +13,8 @@ Ten full-screen "slides" on one page per language:
 
 | # | Section | Content |
 |---|---|---|
-| 01 | Intro | Name, role, monochrome portrait, CV (open / download) |
-| 02 | About | KBTU, major, year; achievements; extracurricular activities |
+| 01 | Intro | Name, role, colour portrait, CV (open / download) |
+| 02 | About | KBTU, major, year; extracurricular activities |
 | 03 | Experience | Clickable companies → roles, period, what was done, stack |
 | 04 | Projects | Auto-Recruiter, Backend for High-Load, RAG Support Bot → dialog with screenshots |
 | 05 | Courses | OOP, Software Engineering, ADS, Golang, Backend for Highloaded Environments |
@@ -41,6 +41,7 @@ tools/
   build.py          static generator: content + markup → dist/
   check.py          automated checks (content parity, lang/title/meta, links, alt, size, secrets)
   make_cv.sh        renders tools/cv/cv.html to the CV PDF
+  portrait.py       prepares the portrait from the original photo (not stored in the repo)
   cv/cv.html        source of the public CV
 docs/               report sources, diagrams, AI evidence
 .htaccess           HTTPS redirect, 404 page, security headers, caching (Apache / InfinityFree)

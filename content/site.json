@@ -1,0 +1,60 @@
+{
+  "_comment": "Language-neutral data shared by all three language versions. Text lives in kk.json / ru.json / en.json under the same ids.",
+  "baseUrl": "",
+  "languages": ["kk", "ru", "en"],
+  "defaultLanguage": "en",
+  "person": {
+    "email": "gatiyatullinibragim@gmail.com",
+    "github": "https://github.com/gatiyatullin-ibragim",
+    "linkedin": "https://www.linkedin.com/in/ibragim-gatiyatullin"
+  },
+  "cv": "/assets/cv/Ibragim_Gatiyatullin_CV.pdf",
+  "portrait": {
+    "webp": "/assets/img/portrait.webp",
+    "jpg": "/assets/img/portrait.jpg"
+  },
+  "experience": [
+    {
+      "id": "kbtu-dev",
+      "stack": ["Python", "Go", "PostgreSQL", "Redis", "Telegram Bot API", "Git"]
+    },
+    {
+      "id": "startup",
+      "stack": ["Go", "gRPC", "Protobuf", "Kafka", "Cassandra", "Redis", "Python"]
+    }
+  ],
+  "projects": [
+    {
+      "id": "auto-recruiter",
+      "repo": "https://github.com/gatiyatullin-ibragim/auto-recruiter",
+      "stack": ["Go", "REST API", "PostgreSQL + pgvector", "Embeddings", "LLM", "React / Vite", "Docker"],
+      "images": ["/assets/img/projects/auto-recruiter-repo.webp", "/assets/img/projects/auto-recruiter-internal.webp"]
+    },
+    {
+      "id": "highload",
+      "repo": "https://github.com/gatiyatullin-ibragim/backend_for_highload",
+      "stack": ["Go", "gRPC", "Protobuf", "PostgreSQL 16", "PgBouncer", "pgbench", "Nginx", "Docker", "Java / Spring"],
+      "images": ["/assets/img/projects/highload-p99.webp", "/assets/img/projects/highload-capacity.webp"]
+    },
+    {
+      "id": "rag-bot",
+      "repo": "https://github.com/gatiyatullin-ibragim/Ai_portfolio",
+      "stack": ["Python", "FastAPI", "aiogram", "BM25", "Chroma", "SQLAlchemy", "pytest", "Docker"],
+      "images": ["/assets/img/projects/rag-eval.webp", "/assets/img/projects/rag-goals.webp"]
+    }
+  ],
+  "music": {
+    "spotifyEmbed": "https://open.spotify.com/embed/track/5UGAXwbA17bUC0K9uquGY2?utm_source=generator&theme=0",
+    "spotifyUrl": "https://open.spotify.com/track/5UGAXwbA17bUC0K9uquGY2"
+  },
+  "sport": {
+    "video": "hUOfC2ilXak",
+    "start": 20,
+    "credit": "MaxaMillion711 / YouTube"
+  },
+  "anime": [
+    { "id": "hxh", "video": "33JhQyEI9Sg", "start": 0, "credit": "VIZ Media / YouTube (official)" },
+    { "id": "solo", "video": "IrHTT2IEKpE", "start": 0, "credit": "Crunchyroll / YouTube (official)" },
+    { "id": "naruto", "video": "JAMyK-5WzDM", "start": 0, "credit": "SageNaruto Uzumaki / YouTube (fan upload)" }
+  ]
+}

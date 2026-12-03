@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ibragim Gatiyatullin — CV</title>
+<!-- Source for assets/cv/Ibragim_Gatiyatullin_CV.pdf (tools/make_cv.sh).
+     Public version of the CV: phone number intentionally removed (privacy requirement). -->
+<style>
+  @page { size: A4; margin: 14mm 15mm; }
+  * { box-sizing: border-box; }
+  body { font: 9.6pt/1.42 "Helvetica Neue", Arial, sans-serif; color: #111; margin: 0; }
+  h1 { font-size: 21pt; letter-spacing: -0.01em; margin: 0 0 2pt; }
+  .contact { color: #444; margin: 0 0 10pt; }
+  .contact a { color: #111; }
+  h2 { font-size: 9.5pt; letter-spacing: 0.12em; text-transform: uppercase; border-bottom: 1.2pt solid #111; padding-bottom: 2pt; margin: 12pt 0 6pt; }
+  h2::before { content: ""; display: inline-block; width: 6pt; height: 6pt; background: #e8462a; margin-right: 6pt; }
+  .row { display: flex; justify-content: space-between; gap: 12pt; }
+  .org { font-weight: 700; }
+  .role { font-style: italic; }
+  .date { white-space: nowrap; color: #444; }
+  ul { margin: 2pt 0 7pt 0; padding-left: 13pt; }
+  li { margin: 0 0 1.5pt; }
+  p { margin: 0 0 4pt; }
+  .k { font-weight: 700; }
+</style>
+</head>
+<body>
+<h1>Ibragim Gatiyatullin</h1>
+<p class="contact">Almaty, Kazakhstan · <a href="mailto:gatiyatullinibragim@gmail.com">gatiyatullinibragim@gmail.com</a> · <a href="https://www.linkedin.com/in/ibragim-gatiyatullin">LinkedIn</a> · <a href="https://github.com/gatiyatullin-ibragim">GitHub</a></p>
+
+<h2>Education</h2>
+<div class="row"><span class="org">Kazakh-British Technical University (KBTU), Almaty, Kazakhstan</span></div>
+<div class="row"><span>Bachelor of Science in Software Engineering</span><span class="date">Expected 2028</span></div>
+<p>Relevant coursework: Data Structures and Algorithms, Object-Oriented Programming, Databases, Operating Systems and System Programming, Computer Architecture, Discrete Structures, Backend for High-Load Systems</p>
+
+<h2>Experience</h2>
+<div class="row"><span class="org">KBTU University Development Team, Almaty, Kazakhstan</span></div>
+<div class="row"><span class="role">Software Engineer</span><span class="date">Sep 2026 – Present</span></div>
+<ul>
+  <li>Develop and maintain a Telegram bot (Python, Go, PostgreSQL, Redis) used by 1,000+ KBTU students; collaborate with a team of 8 developers through Git workflow, pull requests and code review</li>
+  <li>Designed and implemented RBAC middleware with a 4-role access model (student, student affairs member, student affairs head, admin) that restricts commands and actions by role; cached roles in Redis (3,600 s TTL)</li>
+  <li>Built a ticket system on PostgreSQL with atomic ticket assignment, a 3-status lifecycle, conversation history, paginated queues and separate permissions for staff and heads</li>
+  <li>Implemented notifications for 3 staff-role categories and delivery of replies to students in their chosen language</li>
+</ul>
+<div class="row"><span class="org">Startup</span></div>
+<div class="row"><span class="role">Junior Go Developer</span><span class="date">Jun 2026 – Nov 2026</span></div>
+<ul>
+  <li>Designed and implemented a horizontally scalable notification system in Go (gRPC, Kafka, Cassandra, Redis) for a 3,000 RPS target and documented the architectural decisions</li>
+  <li>Load-tested at 3,000 RPS: 30,000/30,000 requests succeeded with p95 latency of 246 µs (local gRPC, excluding network and external storage)</li>
+  <li>Chose Cassandra over PostgreSQL for a write-heavy workload; benchmarked Protobuf against JSON and measured 1.65× faster operations, a 54% smaller payload and 2× less memory per operation</li>
+</ul>
+<div class="row"><span class="role">Python Backend Developer</span><span class="date">Jan 2026 – Jun 2026</span></div>
+<ul>
+  <li>Developed and maintained server-side application code in Python; diagnosed and fixed bugs and tested backend functionality</li>
+  <li>Reported on development progress and followed customer requirements and industry coding standards</li>
+</ul>
+
+<h2>Projects</h2>
+<div class="row"><span><span class="org">Auto-Recruiter</span> · Go, REST API, embeddings, LLM · open source</span></div>
+<ul>
+  <li>Built a Go backend for an AI-powered job-search service that aggregates listings from 5 job boards (HH.kz, Indeed, LinkedIn, Remotive, Glassdoor), normalizes and deduplicates them, and ranks them by fit to a candidate profile</li>
+  <li>Designed a two-stage matching pipeline: rule-based filtering (location, work format, requirements), then skill matching with embeddings and an LLM</li>
+  <li>Structured the system into domain services, a REST API, background workers and per-source adapters with isolated error handling; automated cover-letter drafting, cutting my weekly job-search time from ~10–12 hours to ~1–2 hours</li>
+</ul>
+<div class="row"><span><span class="org">Mobile Support Copilot</span> · Python, FastAPI, Gemini, BM25, Streamlit · Decentraton 6.0 hackathon, team project</span></div>
+<ul>
+  <li>Developed an AI service that triages Grand Mobile player support tickets: analysis in 4 languages, classification by category and priority, and retrieval-augmented generation over a BM25 index</li>
+  <li>Implemented duplicate detection (similarity threshold 0.7 within a 60-minute window) and batch processing of up to 10 parallel requests</li>
+  <li>Added a fallback analysis with a 4.5 s timeout and a Streamlit moderator dashboard; verified behavior with 7/7 automated tests</li>
+</ul>
+<div class="row"><span><span class="org">University Information System</span> · Java, UML</span></div>
+<ul>
+  <li>Designed and developed a university information system in Java, applying OOP principles (encapsulation, inheritance, polymorphism, abstraction) to model the academic domain</li>
+  <li>Documented requirements and structure with a UML use case diagram and a UML class diagram</li>
+</ul>
+
+<h2>Skills &amp; Interests</h2>
+<p><span class="k">Programming Languages:</span> Go, Python, Java, JavaScript/TypeScript, SQL</p>
+<p><span class="k">Backend &amp; Web:</span> FastAPI, Django, Django REST Framework, REST, gRPC, Protobuf, microservices, web development</p>
+<p><span class="k">Databases &amp; Messaging:</span> PostgreSQL, Cassandra, Redis, Kafka</p>
+<p><span class="k">Tools &amp; Systems:</span> Git, GitHub, Docker, Linux</p>
+<p><span class="k">Computer Science:</span> data structures and algorithms, OOP, operating systems and system programming, computer architecture, discrete structures, concurrency, high-load system design</p>
+<p><span class="k">AI:</span> LLM integration (Gemini), RAG, BM25, embeddings, agentic AI coding</p>
+<p><span class="k">Languages:</span> English (B2) · <span class="k">Interests:</span> Basketball (KBTU faculty team)</p>
+</body>
+</html>

@@ -20,7 +20,7 @@ move between slides on desktop.
 | 03 | Experience | 2026 timeline: clicking a role bar opens its panel with metrics, what was done and stack |
 | 04 | Projects | Auto-Recruiter, Backend for High-Load, RAG Support Bot → full-screen case with metrics and screenshot gallery |
 | 05 | Courses | OOP, Software Engineering, ADS, Golang, Backend for Highloaded Environments |
-| 06 | Music | $uicideboy$ — Antarctica (Spotify iFrame API: the disc spins only while the track plays) |
+| 06 | Music | $uicideboy$ — Antarctica (Spotify embed; the disc spins once you start the player) |
 | 07 | Basketball | Scoreboard (10 years, live shot clock), court lines; Stephen Curry compilation as background |
 | 08 | Anime | Hunter × Hunter, Solo Leveling, Naruto — clicking cuts to another clip; optional sound |
 | 09 | Next / Contact | Plans, "let's talk" marquee in 3 languages, email, live Almaty clock, mailto form, privacy statement |

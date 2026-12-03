@@ -171,16 +171,14 @@
     });
   }
 
-  /* ---------- 7. Embeds: Spotify iframe is created only near its section ---------- */
+  /* ---------- 7. Embeds: Spotify iframe is created only near its section ----------
+     The Spotify iFrame API (which reports play/pause) needs 'unsafe-eval' in the CSP, so the plain
+     embed is used instead. The disc starts spinning when the visitor clicks into the player and
+     stops when the music slide leaves the screen. */
   function initEmbeds() {
     var holders = $$("[data-embed-src]");
     if (!holders.length) return;
     function load(h) {
-      if (h.classList.contains("is-loaded")) return;
-      if (h.hasAttribute("data-spotify") && loadSpotifyApi(h)) return;
-      plainIframe(h);
-    }
-    function plainIframe(h) {
       if (h.classList.contains("is-loaded")) return;
       var f = doc.createElement("iframe");
       f.src = h.getAttribute("data-embed-src");
@@ -192,40 +190,24 @@
       h.appendChild(f);
       h.classList.add("is-loaded");
     }
-    /* Spotify iFrame API: lets the page know when the track plays, so the disc spins and the glow pulses.
-       If the API script is blocked or slow, the plain embed iframe is used instead. */
-    function loadSpotifyApi(h) {
-      var mount = $("[data-spotify-mount]", h);
-      if (!mount) return false;
-      var done = false;
-      var fallback = setTimeout(function () { if (!done) { done = true; plainIframe(h); } }, 6000);
-      window.onSpotifyIframeApiReady = function (api) {
-        if (done) return;
-        done = true;
-        clearTimeout(fallback);
-        $$(":scope > :not([data-spotify-mount])", h).forEach(function (n) { n.remove(); });
-        api.createController(mount, { uri: h.getAttribute("data-spotify"), width: "100%", height: 152 }, function (ctrl) {
-          var f = $("iframe", h);
-          if (f) { f.title = h.getAttribute("data-embed-title"); f.setAttribute("allow", h.getAttribute("data-embed-allow")); }
-          h.classList.add("is-loaded");
-          ctrl.addListener("playback_update", function (ev) {
-            var playing = ev && ev.data && !ev.data.isPaused;
-            doc.body.classList.toggle("is-playing", !!playing);
-          });
-        });
-      };
-      var sc = doc.createElement("script");
-      sc.src = "https://open.spotify.com/embed/iframe-api/v1";
-      sc.async = true;
-      sc.onerror = function () { if (!done) { done = true; clearTimeout(fallback); plainIframe(h); } };
-      doc.head.appendChild(sc);
-      return true;
-    }
+    // a click inside a cross-origin iframe moves focus to it: the window blurs and activeElement is the iframe
+    window.addEventListener("blur", function () {
+      setTimeout(function () {
+        var a = doc.activeElement;
+        if (a && a.tagName === "IFRAME" && a.closest(".embed--spotify")) doc.body.classList.add("is-playing");
+      }, 0);
+    });
+    var music = $("#music");
     if (!("IntersectionObserver" in window)) { holders.forEach(load); return; }
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) { load(en.target); io.unobserve(en.target); } });
     }, { rootMargin: "300px 0px" });
     holders.forEach(function (h) { io.observe(h); });
+    if (music) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (!en.isIntersecting) doc.body.classList.remove("is-playing"); });
+      }).observe(music);
+    }
   }
 
   /* ---------- 8. Background videos (YouTube, muted, looped) ---------- */

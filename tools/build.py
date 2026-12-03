@@ -34,7 +34,7 @@ FONTS = ("https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:ita
 
 # Same policy as .htaccess, also sent as <meta> for hosts without custom headers (GitHub Pages).
 # frame-ancestors cannot be set by <meta>; X-Frame-Options covers it on Apache.
-CSP = ("default-src 'self'; script-src 'self' https://open.spotify.com https://embed-cdn.spotifycdn.com; "
+CSP = ("default-src 'self'; script-src 'self'; "
        "style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; "
        "img-src 'self' data: https://i.ytimg.com; "
        "frame-src https://www.youtube-nocookie.com https://open.spotify.com; connect-src 'self'; "
@@ -447,8 +447,7 @@ def s_music(site: dict, t: dict) -> str:
       </div>
       <div class="music__player" data-reveal>
         <div class="disc" aria-hidden="true"><span></span></div>
-        <div class="embed embed--spotify" data-spotify="{e(site['spotifyUri'])}" data-embed-src="{e(site['music']['spotifyEmbed'])}" data-embed-title="{e(m['player'])}" data-embed-allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
-          <div data-spotify-mount></div>
+        <div class="embed embed--spotify" data-embed-src="{e(site['music']['spotifyEmbed'])}" data-embed-title="{e(m['player'])}" data-embed-allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
           {ext_link(site['music']['spotifyUrl'], e(m['openSpotify']) + ' <span aria-hidden="true">↗</span>', t, 'link-arrow')}
         </div>
         <p class="note">{e(m['note'])}</p>

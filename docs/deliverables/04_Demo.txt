@@ -6,7 +6,7 @@ Public URL (HTTPS):  https://gatiyatullin-ibragim.github.io/gatiyatullin_ibragim
   Russian:  https://gatiyatullin-ibragim.github.io/gatiyatullin_ibragim/ru/
   English:  https://gatiyatullin-ibragim.github.io/gatiyatullin_ibragim/en/
 Source repository:   https://github.com/gatiyatullin-ibragim/gatiyatullin_ibragim
-Final commit:        [to be filled: full SHA of tag v1.0.0]
+Final commit:        a18c9c223ead384c597482770a0a57453ff6ac7e (tag v1.0.0)
 Release tag:         v1.0.0
 Launch date:         2026-12-03
 

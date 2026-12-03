@@ -149,5 +149,5 @@ Priority: Must / Should / Could (MoSCoW). Status as of 2026-12-03.
 
 **Iteration 4 — quality** (commits `866d5e1`, `6ad7df5`). Documents, tests, agentic code review and fixes.
 
-**Iteration 5 — launch** (commits `b6f7d80` … `v1.0.0`). Planned: deploy to InfinityFree, test the public URL, manual test with another person, tag, reflection.
+**Iteration 5 — launch** (commits `b6f7d80` … `a18c9c2`, tag `v1.0.0`). Planned: deploy to InfinityFree, test the public URL, manual test with another person, tag, reflection.
 *Checkpoint review:* the InfinityFree control panel was unreachable, so the File Manager showed no `htdocs`. The owner chose to move to GitHub Pages. The site is served there from a sub-path (`/gatiyatullin_ibragim/`), which required base-path support in the generator, a CSP `<meta>` tag and a GitHub Actions workflow. Testing the live site found two problems that the local server could not show: the Spotify iFrame API needs `unsafe-eval` under the CSP (replaced by the plain embed), and the `mailto:` form action caused a mixed-content warning in Lighthouse (the form is now shown only with JS). The manual test with another person was skipped (owner decision).

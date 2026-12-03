@@ -1,0 +1,31 @@
+Software Engineering — TSIS #01 — Gatiyatullin Ibragim
+Vibe-Coded Personal Website
+
+Public URL (HTTPS):  [to be filled at launch: https://<subdomain>.infinityfreeapp.com/]
+  Kazakh:   [URL]/kk/
+  Russian:  [URL]/ru/
+  English:  [URL]/en/
+Source repository:   [to be filled: https://github.com/<user>/<repo>]
+Final commit:        [to be filled: full SHA of tag v1.0.0]
+Release tag:         v1.0.0
+Launch date:         [to be filled: 2026-12-0X]
+
+Vibe-coding platform: Claude Code (Claude desktop app, Code tab), model Claude Opus 5.5 (claude-opus-5-5).
+AI-use record: docs/ai-log/README.md in the repository; exact prompts and responses in 03_AI_Evidence.pdf.
+
+Test credentials: none. The site has no login (authentication was optional and is not implemented;
+there is no private content).
+
+Hosting: InfinityFree free plan, static files + .htaccess only (no PHP, no database). Nothing was purchased.
+
+Known limitations:
+- Achievements and the previous high-school name are not published (the owner's decision on privacy and relevance).
+- The contact form opens the visitor's own email app (mailto:); visitors without a configured mail app should
+  copy the email address shown next to the form. The site itself stores and sends nothing.
+- Background videos and the music player are third-party embeds (YouTube privacy-enhanced mode, Spotify).
+  They can be unavailable if the uploader removes them or a network blocks them; posters and links remain.
+  The Naruto clip and the Stephen Curry compilation are fan uploads (no official versions exist) and are marked as such.
+- Without a Spotify login the player plays a 30-second preview.
+- Fonts are loaded from Google Fonts (disclosed in the privacy statement); self-hosting is planned for v1.1.
+- InfinityFree free hosting has a daily hit limit and no server logs or SSH; the site can be redeployed from the
+  repository in minutes (tools/build.py → upload dist/).

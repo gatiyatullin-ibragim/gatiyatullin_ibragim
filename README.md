@@ -46,7 +46,7 @@ tools/
   make_cv.sh        renders tools/cv/cv.html to the CV PDF
   portrait.py       prepares the portrait from the original photo (not stored in the repo)
   cv/cv.html        source of the public CV
-docs/               report sources, diagrams, AI evidence
+docs/               engineering documents (see the list below)
 .htaccess           HTTPS redirect, 404 page, security headers, caching (Apache / InfinityFree)
 robots.txt
 dist/               build output — upload its contents to htdocs (not committed)
@@ -85,3 +85,16 @@ language or shows a three-language selector.
 - Project screenshots: the owner's own repositories and charts.
 - Fonts: Fira Sans Extra Condensed, Golos Text, JetBrains Mono — SIL Open Font License 1.1, loaded from Google Fonts.
 - Embedded media stays on YouTube / Spotify; rights belong to their owners (listed in the site footer and `docs/`).
+
+## Documents
+
+| File | Contents |
+|---|---|
+| `docs/01-requirements.md` | Audience, goals, scope, risks, FR/NFR, user stories with acceptance criteria, backlog, iterations |
+| `docs/02-content-privacy.md` | Content inventory (3 languages, sources, owners, licenses), privacy classification, ethics risks |
+| `docs/03-design.md` | Sitemap, wireframes, architecture, Mermaid diagrams, design decisions, licenses |
+| `docs/04-testing.md` | Automated checks, 23 test cases, traceability, manual test scenario, security review |
+| `docs/05-reflection.md` | Reflection draft |
+| `docs/06-deploy.md` | InfinityFree deployment and launch checklist |
+| `docs/ai-log/` | AI-use record, initial prompt, first output, transcript, agentic review |
+| `docs/deliverables/04_Demo.txt` | Demo file for submission |
